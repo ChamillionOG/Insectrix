@@ -81,6 +81,10 @@ sellplans_list = load_json("dictionaries/sellDictionaries.json")
 #[----VARIABLES----]#
 #[-----------------]#
 
+tooltip = None
+hovered_button = None
+last_hovered_button = None
+
 spawn_timer = 0
 base_spawn_delay = 1000
 
@@ -339,6 +343,116 @@ last_currency = None
 currency_text_scale = 1.0
 
 black_screen_rect = pygame.Rect(0, 0, screen_width, screen_height)
+
+class AnimatedCharacter:
+    def __init__(self, char, x, y, font, color, sx, delay_frames=0):
+        self.char = char
+        self.x = x
+        self.target_y = y
+        self.start_y = y + sx(8)
+
+        self.y = self.start_y
+        self.progress = 0.0
+        self.speed = 0.2
+        self.delay_frames = delay_frames
+
+        self.surface = font.render(char, True, color)
+
+    def ease_out_back(self, t):
+        c1 = 1.70158
+        c3 = c1 + 1
+        return 1 + c3 * (t - 1) ** 3 + c1 * (t - 1) ** 2
+
+    def update(self):
+        if self.delay_frames > 0:
+            self.delay_frames -= 1
+            return
+
+        self.progress = min(1.0, self.progress + self.speed)
+        eased = self.ease_out_back(self.progress)
+
+        self.y = self.start_y + (self.target_y - self.start_y) * eased
+
+    def draw(self, screen):
+        if self.delay_frames > 0:
+            return
+        screen.blit(self.surface, (self.x, self.y))
+
+class DescriptionBox:
+    def __init__(self, text, pos, font, max_width, sx):
+        self.text = text
+        self.x, self.y = pos
+        self.font = font
+        self.max_width = max_width
+
+        self.characters = []
+        self.padding = sx(20)
+
+        self.create_characters(sx)
+
+    def wrap_text(self):
+        words = self.text.split(" ")
+        lines = []
+        current_line = ""
+
+        for word in words:
+            test_line = current_line + word + " "
+
+            if self.font.size(test_line)[0] <= self.max_width:
+                current_line = test_line
+            else:
+                lines.append(current_line)
+                current_line = word + " "
+
+        lines.append(current_line)
+
+        return lines
+    
+    def create_characters(self, sx):
+        lines = self.wrap_text()
+        total_chars = sum(len(line) for line in lines if line)
+
+        y_offset = 0
+        char_index = 0
+
+        total_stagger_time = 50
+
+        delay_step = total_stagger_time / max(1, total_chars)
+
+        for line in lines:
+            x_offset = 0
+
+            for char in line:
+                character = AnimatedCharacter(
+                    char,
+                    self.x + self.padding + x_offset,
+                    self.y + self.padding + y_offset,
+                    self.font,
+                    (255, 255, 255),
+                    sx,
+                    delay_frames=char_index * delay_step
+                )
+
+                self.characters.append(character)
+                x_offset += self.font.size(char)[0]
+                char_index += 1
+            
+            y_offset += self.font.get_height()
+        
+        width = self.max_width + self.padding * 3
+        height = y_offset + self.padding * 3
+        self.rect = pygame.Rect(self.x, self.y, width, height)
+
+    def update(self):
+        for character in self.characters:
+            character.update()
+
+    def draw(self, screen):
+        pygame.draw.rect(screen, (30, 30, 30), self.rect, border_radius=8)
+        pygame.draw.rect(screen, (255, 255, 255), self.rect, 2, border_radius=8)
+
+        for character in self.characters:
+            character.draw(screen)
 
 #[----------------]#
 #[----MANAGERS----]#
@@ -714,6 +828,7 @@ while running:
         if popup.dead():
             popups.remove(popup)
 
+
     new_container = data["container"]["type"]
     new_bugnet = data["bugnet"]
     new_environment = data["environment"]
@@ -793,6 +908,45 @@ while running:
     phone_manager.draw(screen, dt, sy, data, container_manager, container_bugs, load_scaled, bugs_list, popups, scale, font, Bug, PopupText)
     bugnet_manager.draw(screen, data, cursor_icon, cursor_icon_rect, scale, load_scaled)
     container_manager.draw(container_bugs, screen, scale, screen_width, sx)
+
+    hovered_button = None
+
+    for button in upgrade_buttons:
+        if button.visible and button.rect.collidepoint(mouse_pos):
+            hovered_button = button
+            break
+
+    if hovered_button:
+        if last_hovered_button is None or hovered_button != last_hovered_button:
+            description_text = hovered_button.config.get("description", "No Description")
+
+            tooltip_width = sx(300)
+            tooltip_height = sx(150)
+
+            button_rect = hovered_button.rect
+            x = button_rect.left - tooltip_width - sx(75)
+            y = button_rect.top + sy(25)
+
+            x = max(sx(10), x)
+            y = max(sy(10), min(y, screen_height - tooltip_height - sy(10)))
+
+            tooltip = DescriptionBox(
+                description_text,
+                (x, y),
+                font("Regular", 20),
+                sx(300),
+                sx
+            )
+
+            last_hovered_button = hovered_button
+        
+        if tooltip:
+            tooltip.update()
+            tooltip.draw(screen)
+    
+    else:
+        tooltip = None
+        last_hovered_button = None
 
     if pollen_storm_active:
         pollen_storm_remaining_time = max(0, (pollen_storm_duration - pollen_storm_timer) / 1000)

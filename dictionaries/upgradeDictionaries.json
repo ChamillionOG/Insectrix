@@ -8,7 +8,8 @@
             "amount": "pollen_bought",
             "must_own": null,
             "environment": null,
-            "one_time": false
+            "one_time": false,
+            "description": "A concentrated burst of pollen that attracts more bugs to your area. Nature's bait, bottled. Increases Spawn Rate By 1%."
         },
 
         {
@@ -19,7 +20,8 @@
             "amount": "sprays_bought",
             "must_own": null,
             "environment": null,
-            "one_time": false
+            "one_time": false,
+            "description": "A glowing mist that lures and sustains more bugs at once. Increases Max Bugs By 1."
         },
 
         {
@@ -30,7 +32,8 @@
             "amount": "resonance_bought",
             "must_own": null,
             "environment": null,
-            "one_time": false
+            "one_time": false,
+            "description": "Synchronize with the rhythm of the hive to steadily generate insectra over time. Increases Insectra Per Second By 1."
         },
 
         {
@@ -41,7 +44,8 @@
             "amount": "collectors_bought",
             "must_own": null,
             "environment": null,
-            "one_time": false
+            "one_time": false,
+            "description": "Every bug becomes more valuable. Smart collecting pays off. Increases Insectra Per Bug By 1."
         },
 
         {
@@ -52,7 +56,8 @@
             "amount": "clocks_bought",
             "must_own": "Auto Sell",
             "environment": null,
-            "one_time": false
+            "one_time": false,
+            "description": "Fine-tuned mechanics improve your auto-sell timing. Precision means profit. Decreases Auto Sell Interval By 0.1 Seconds."
         },
 
         {
@@ -63,7 +68,8 @@
             "amount": "turbos_bought",
             "must_own": "Bionic Bugnet",
             "environment": null,
-            "one_time": false
+            "one_time": false,
+            "description": "Supercharge your bugnet with high-speed energy flow. Catch faster than ever. Increases Auto Bug Catcher Speed By 10%."
         },
 
         {
@@ -74,7 +80,8 @@
             "amount": null,
             "must_own": null,
             "environment": null,
-            "one_time": true
+            "one_time": true,
+            "description": "A simple but reliable starter net. Every collector begins somewhere."
         },
 
         {
@@ -85,7 +92,8 @@
             "amount": null,
             "must_own": "Wooden Bugnet",
             "environment": null,
-            "one_time": true
+            "one_time": true,
+            "description": "Reinforced for durability and efficiency. Built for serious bug catching."
         },
 
         {
@@ -96,7 +104,8 @@
             "amount": null,
             "must_own": null,
             "environment": null,
-            "one_time": true
+            "one_time": true,
+            "description": "A larger container to hold more bugs before selling. Less waste, more gain."
         },
 
         {
@@ -107,7 +116,20 @@
             "amount": null,
             "must_own": null,
             "environment": "forest",
-            "one_time": true
+            "one_time": true,
+            "description": "Establish a simple system to convert your bugs into profit efficiently."
+        },
+
+        {
+            "name": "Butterfly Mural",
+            "icon": "assets/images/upgradeIcons/butterfly_mural_upgrade_icon.png",
+            "cost": 100,
+            "data": "max_bugs",
+            "amount": null,
+            "must_own": null,
+            "environment": "forest",
+            "one_time": true,
+            "description": "A vibrant display that attracts more bugs to your environment."
         },
 
         {
@@ -118,7 +140,8 @@
             "amount": null,
             "must_own": null,
             "environment": "pond",
-            "one_time": true
+            "one_time": true,
+            "description": "Automate your income. Bugs are sold instantly without lifting a finger."
         },
 
         {
@@ -129,7 +152,8 @@
             "amount": null,
             "must_own": null,
             "environment": "pond",
-            "one_time": true
+            "one_time": true,
+            "description": "A mechanical marvel that catches bugs automatically. Sit back and watch it work."
         },
 
         {
@@ -140,7 +164,8 @@
             "amount": null,
             "must_own": "Basic Sell Plan",
             "environment": "forest",
-            "one_time": true
+            "one_time": true,
+            "description": "Unlock a new ecosystem filled with rare and valuable bugs."
         },
 
         {
@@ -151,7 +176,8 @@
             "amount": null,
             "must_own": null,
             "environment": "pond",
-            "one_time": true
+            "one_time": true,
+            "description": "Unleash a chaotic surge of pollen that dramatically boosts bug value."
         },
 
         {
@@ -162,7 +188,8 @@
             "amount": null,
             "must_own": null,
             "environment": "pond",
-            "one_time": true
+            "one_time": true,
+            "description": "A mesmerizing effect that amplifies your passive insectra generation."
         },
 
         {
@@ -173,7 +200,20 @@
             "amount": null,
             "must_own": null,
             "environment": "pond",
-            "one_time": true
+            "one_time": true,
+            "description": "A powerful boost that increases your overall earnings across the board."
+        },
+
+        {
+            "name": "Training Manual",
+            "icon": "assets/images/upgradeIcons/auto_sell_icon.png",
+            "cost": 1,
+            "data": "catcher_speed",
+            "amount": null,
+            "must_own": "Bionic Bugnet",
+            "environment": "pond",
+            "one_time": true,
+            "description": "Sharpen your technique to improve bug-catching speed instantly."
         },
 
         {
@@ -184,7 +224,8 @@
             "amount": null,
             "must_own": "Pond Access",
             "environment": "pond",
-            "one_time": true
+            "one_time": true,
+            "description": "The pond's energy enhances all your gains. Nature itself works in your favor."
         }
     ]
 }

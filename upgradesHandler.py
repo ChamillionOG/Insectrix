@@ -14,6 +14,7 @@ class UpgradeButton:
         self.requirement = self.config["must_own"]
         self.environment = self.config["environment"]
         self.one_time = self.config["one_time"]
+        self.description = self.config["description"]
 
         if self.one_time:
             self.cost = self.base_cost
@@ -135,6 +136,8 @@ class UpgradeManager:
                             data["container"]["bugs"].clear()
                         elif button.name == "Basic Sell Plan":
                             data["sell_plan"] = "basic"
+                        elif button.name == "Butterfly Mural":
+                            data[button.data] += 10
                         elif button.name == "Auto Sell":
                             data["owns_auto_sell"] = True
                         elif button.name == "Bionic Bugnet":
@@ -150,13 +153,15 @@ class UpgradeManager:
                             data[button.data] += 25
                         elif button.name == "Profit Boost I":
                             data[button.data] = True
+                        elif button.name == "Training Manual":
+                            data[button.data] += 1
                     else:
                         data[button.amount] += 1
                         self.update_cost(button, font, data)
 
                         if button.name == "Pollen Bottle":
                             if data[button.data] > 0:
-                                data[button.data] -= 0.05
+                                data[button.data] -= 0.01
                                 data[button.data] = round(data[button.data], 2)
                         elif button.name == "Florescent Spray":
                             data[button.data] += 1
