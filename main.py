@@ -689,7 +689,7 @@ while running:
             running = False
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             bug_manager.collect_bug(event.pos, pygame.time.get_ticks(), data, container_manager.rect, bugnet_manager, screen_bugs, popups, scale, font, PopupText)
-            upgrade_manager.clicked(upgrade_buttons, mouse_pos, data, scale, popups, font, screen, environment_manager, load_scaled, PopupText)
+            upgrade_manager.clicked(upgrade_buttons, mouse_pos, data, scale, popups, font, screen, environment_manager, load_scaled, PopupText, environments_list)
             phone_manager.clicked(mouse_pos, sellplans_list, data)
 
             if options_button_rect.collidepoint(mouse_pos) and not options_open:

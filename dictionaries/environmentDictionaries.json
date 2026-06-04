@@ -14,5 +14,13 @@
         "bugs": [
             "bee"
         ]
+    },
+
+    "swamp": {
+        "multiplier": 1.5,
+
+        "bugs": [
+            "monarch_butterfly"
+        ]
     }
 }

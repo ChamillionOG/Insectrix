@@ -226,6 +226,30 @@
             "environment": "pond",
             "one_time": true,
             "description": "The pond's energy enhances all your gains. Nature itself works in your favor."
+        },
+
+        {
+            "name": "Swamp Access",
+            "icon": "assets/images/upgradeIcons/auto_sell_icon.png",
+            "cost": 5000,
+            "data": "environment",
+            "amount": null,
+            "must_own": "Pond Blessing",
+            "environment": "pond",
+            "one_time": true,
+            "description": "Unlock a new ecosystem filled with rare and valuable bugs."
+        },
+
+        {
+            "name": "Swamp Blessing",
+            "icon": "assets/images/upgradeIcons/auto_sell_icon.png",
+            "cost": 7500,
+            "data": "environment_multiplier",
+            "amount": null,
+            "must_own": "Swamp Access",
+            "environment": "swamp",
+            "one_time": true,
+            "description": "The swamp's energy enhances all your gains. Nature itself works in your favor."
         }
     ]
 }

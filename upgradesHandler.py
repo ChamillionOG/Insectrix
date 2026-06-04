@@ -109,7 +109,7 @@ class UpgradeManager:
         button.cost = int(button.base_cost * (1.15 ** data[button.amount]))
         button.cost_text = font("Thin", 20).render(f"{button.cost:,} Insectra", False, (255, 255, 255))
 
-    def clicked(self, buttons, pos, data, scale, popups, font, screen, environment_manager, load_scaled, PopupText):
+    def clicked(self, buttons, pos, data, scale, popups, font, screen, environment_manager, load_scaled, PopupText, environments_list):
         for button in buttons:
             if not button.visible or not button.matches_environment(data): continue
             if button.clicked(pos):
@@ -146,7 +146,7 @@ class UpgradeManager:
                             environment_manager.target_environment = "pond"
                             environment_manager.changing = True
                         elif button.name == "Pond Blessing":
-                            data[button.data] = 1.25
+                            data[button.data] = environments_list["pond"]["multiplier"]
                         elif button.name == "Pollen Storm":
                             data[button.data] += 50
                         elif button.name == "Kaleidoscope":
@@ -155,6 +155,11 @@ class UpgradeManager:
                             data[button.data] = True
                         elif button.name == "Training Manual":
                             data[button.data] += 1
+                        elif button.name == "Swamp Access":
+                            environment_manager.target_environment = "swamp"
+                            environment_manager.changing = True
+                        elif button.name == "Swamp Blessing":
+                            data[button.data] = environments_list["swamp"]["multiplier"]
                     else:
                         data[button.amount] += 1
                         self.update_cost(button, font, data)
