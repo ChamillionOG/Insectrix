@@ -1,5 +1,13 @@
 import pygame
 
+pygame.mixer.init()
+
+errorSFX = pygame.mixer.Sound("sounds/error.wav")
+errorSFX.set_volume(0.15)
+
+purchaseSFX = pygame.mixer.Sound("sounds/purchase.wav")
+purchaseSFX.set_volume(0.075)
+
 class UpgradeButton:
     def __init__(self, position, config, load_scaled, font, scale, data):
         self.x, self.y = position
@@ -109,14 +117,21 @@ class UpgradeManager:
         button.cost = int(button.base_cost * (1.15 ** data[button.amount]))
         button.cost_text = font("Thin", 20).render(f"{button.cost:,} Insectra", False, (255, 255, 255))
 
+    def play_sound(self, sound, data):
+        if data["settings"]["sound_effects"]:
+            sound.play()
+
     def clicked(self, buttons, pos, data, scale, popups, font, screen, environment_manager, load_scaled, PopupText, environments_list):
         for button in buttons:
             if not button.visible or not button.matches_environment(data): continue
             if button.clicked(pos):
                 if not button.meets_requirement(data):
+                    self.play_sound(errorSFX, data)
                     popups.append(PopupText((button.rect.centerx - (325 * scale), button.rect.centery + (30 * scale)), f"{button.requirement} Required!", font("Regular", 30), (255, 0, 0), 40))
+
                     continue
                 if button.can_afford(data):
+                    self.play_sound(purchaseSFX, data)
                     popups.append(PopupText((button.rect.centerx - (325 * scale), button.rect.centery + (30 * scale)), "Purchased!", font("Regular", 30), (255, 255, 255), 40))
                     popups.append(PopupText((screen.get_width() / 2, 200 * scale), f"-{button.cost} Insectra", font("Regular", 40), (255, 0, 0), 60))
                     data["currency"] -= button.cost
@@ -183,6 +198,7 @@ class UpgradeManager:
                     self.organize_buttons(buttons)
                 else:
                     popups.append(PopupText((button.rect.centerx - (325 * scale), button.rect.centery + (30 * scale)), "Can't Afford!", font("Regular", 30), (255, 0, 0), 40))
+                    self.play_sound(errorSFX, data)
 
     def draw(self, buttons, screen, data, current_page):
         y = self.start_y

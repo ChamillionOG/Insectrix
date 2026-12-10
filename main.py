@@ -121,6 +121,9 @@ pygame.mouse.set_visible(False)
 pygame.display.set_caption("Insectrix")
 pygame.display.set_icon(pygame.image.load("assets/images/gameIcon.png"))
 
+clickSFX = pygame.mixer.Sound("sounds/click.wav")
+clickSFX.set_volume(0.1)
+
 def update_button(button_img, scale, hovered, center, scale_speed=0.3, hover_scale=1.08, base_scale=1.0):
     target = base_scale * (hover_scale if hovered else 1.0)
     scale += (target - scale) * scale_speed
@@ -186,6 +189,11 @@ def main_menu(screen, screen_width, screen_height, cursor_icon, cursor_icon_rect
     black_screen_rect = pygame.Rect(0, -screen_height, screen_width, screen_height + sy(25))
 
     transition = False
+    
+    pygame.mixer.music.load(f"sounds/soundtracks/{data['environment']}.wav")
+    if data["settings"]["music"]:
+        pygame.mixer.music.play(-1)
+    pygame.mixer.music.set_volume(0.5)
 
     running = True
     while running:
@@ -688,6 +696,9 @@ while running:
             save_game(data)
             running = False
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if data["settings"]["sound_effects"]:
+                clickSFX.play()
+
             bug_manager.collect_bug(event.pos, pygame.time.get_ticks(), data, container_manager.rect, bugnet_manager, screen_bugs, popups, scale, font, PopupText)
             upgrade_manager.clicked(upgrade_buttons, mouse_pos, data, scale, popups, font, screen, environment_manager, load_scaled, PopupText, environments_list)
             phone_manager.clicked(mouse_pos, sellplans_list, data)
@@ -712,6 +723,10 @@ while running:
                 data["settings"]["popups"] = not data["settings"]["popups"]
             elif settings_rects["music"].collidepoint(mouse_pos):
                 data["settings"]["music"] = not data["settings"]["music"]
+                if data["settings"]["music"]:
+                    pygame.mixer.music.play(-1)
+                else:
+                    pygame.mixer.music.stop()
             elif settings_rects["fps"].collidepoint(mouse_pos):
                 data["settings"]["fps"] = not data["settings"]["fps"]
             elif settings_rects["auto_sell"].collidepoint(mouse_pos) and data["owns_auto_sell"]:
