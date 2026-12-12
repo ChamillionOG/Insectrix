@@ -175,6 +175,10 @@ class UpgradeManager:
                             environment_manager.changing = True
                         elif button.name == "Swamp Blessing":
                             data[button.data] = environments_list["swamp"]["multiplier"]
+                        elif button.name == "Nectar":
+                            data[button.data] += 10
+                        elif button.name == "Frolicking Flowers":
+                            data[button.data] = True
                     else:
                         data[button.amount] += 1
                         self.update_cost(button, font, data)

@@ -13,7 +13,7 @@ from upgradesHandler import UpgradeButton, UpgradeManager
 from environmentHandler import EnvironmentManager
 from containerHandler import ContainerManager
 from bugnetHandler import BugnetManager
-from pollen_storm import PollenParticle
+from pollenStorm import PollenParticle
 from bugHandler import Bug, BugManager
 from bug_catchers import BugCollector
 from phoneHandler import PhoneManager
@@ -101,12 +101,19 @@ pollen_storm_duration = 20000
 pollen_storm_interval = 30000
 pollen_storm_cooldown_timer = 0
 
+flowers_active = False
+flowers_timer = 0
+flowers_duration = 15000
+flowers_interval = 180000
+flowers_cooldown_timer = 0
+
 popups = []
 screen_bugs = []
 container_bugs = []
 upgrade_buttons = []
 auto_bug_catchers = []
 pollen_storm_particles = []
+flowers_particles = []
 
 clock = pygame.time.Clock()
 display_currency = data["currency"]
@@ -306,7 +313,7 @@ def main_menu(screen, screen_width, screen_height, cursor_icon, cursor_icon_rect
                 if x_button_rect.collidepoint(event.pos):
                     webbrowser.open_new_tab("https://x.com/ChamillionOG")
                 elif discord_button_rect.collidepoint(event.pos):
-                    webbrowser.open_new_tab("https://discordapp.com/users/829037484515000380")
+                    webbrowser.open_new_tab("https://discordapp.com/users/1576046525035843684")
                 elif cashapp_button_rect.collidepoint(event.pos):
                     webbrowser.open_new_tab("https://cash.app/$EmilianHasa")
                 elif venmo_button_rect.collidepoint(event.pos):
