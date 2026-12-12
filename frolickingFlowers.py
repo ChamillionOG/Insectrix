@@ -1,3 +1,5 @@
+from main import effect_manager
+
 import random
 import math
 
@@ -8,6 +10,7 @@ class Petal:
         self.life = 3000
 
         self.image = load_scaled("assets/images/placeholder_icon.png", 64, 64)
+        self.rect = self.image.get_rect()
 
     def update(self, dt, time):
         self.y += 0.5 * dt * 60
@@ -15,7 +18,8 @@ class Petal:
         self.life -= dt * 60
 
     def clicked(self, mouse_pos):
-        pass
+        if self.rect.collidepoint(mouse_pos):
+            effect_manager.trigger("flower")
 
     def draw(self, screen):
         screen.blit(self.image, (0, self.y))

@@ -18,6 +18,8 @@ from bugHandler import Bug, BugManager
 from bug_catchers import BugCollector
 from phoneHandler import PhoneManager
 from popupHandler import PopupText
+from effectHandler import EffectManager
+from descriptionBox import DescriptionBox
 
 #[------------]#
 #[----DATA----]#
@@ -59,7 +61,7 @@ default_data = {
         "music": True,
         "fps": False,
         "auto_sell": False,
-        "bug_catchers": False,
+        "bug_catchers": True,
     },
     "purchases": {}
 }
@@ -94,12 +96,8 @@ autosave_interval = 5000
 auto_sell_timer = 0
 bug_per_second_timer = 0
 
-pollen_storm_active = False
-pollen_storm_original_ips = None
 pollen_storm_timer = 0
-pollen_storm_duration = 20000
 pollen_storm_interval = 30000
-pollen_storm_cooldown_timer = 0
 
 flowers_active = False
 flowers_timer = 0
@@ -359,116 +357,6 @@ currency_text_scale = 1.0
 
 black_screen_rect = pygame.Rect(0, 0, screen_width, screen_height)
 
-class AnimatedCharacter:
-    def __init__(self, char, x, y, font, color, sx, delay_frames=0):
-        self.char = char
-        self.x = x
-        self.target_y = y
-        self.start_y = y + sx(8)
-
-        self.y = self.start_y
-        self.progress = 0.0
-        self.speed = 0.2
-        self.delay_frames = delay_frames
-
-        self.surface = font.render(char, True, color)
-
-    def ease_out_back(self, t):
-        c1 = 1.70158
-        c3 = c1 + 1
-        return 1 + c3 * (t - 1) ** 3 + c1 * (t - 1) ** 2
-
-    def update(self):
-        if self.delay_frames > 0:
-            self.delay_frames -= 1
-            return
-
-        self.progress = min(1.0, self.progress + self.speed)
-        eased = self.ease_out_back(self.progress)
-
-        self.y = self.start_y + (self.target_y - self.start_y) * eased
-
-    def draw(self, screen):
-        if self.delay_frames > 0:
-            return
-        screen.blit(self.surface, (self.x, self.y))
-
-class DescriptionBox:
-    def __init__(self, text, pos, font, max_width, sx):
-        self.text = text
-        self.x, self.y = pos
-        self.font = font
-        self.max_width = max_width
-
-        self.characters = []
-        self.padding = sx(20)
-
-        self.create_characters(sx)
-
-    def wrap_text(self):
-        words = self.text.split(" ")
-        lines = []
-        current_line = ""
-
-        for word in words:
-            test_line = current_line + word + " "
-
-            if self.font.size(test_line)[0] <= self.max_width:
-                current_line = test_line
-            else:
-                lines.append(current_line)
-                current_line = word + " "
-
-        lines.append(current_line)
-
-        return lines
-    
-    def create_characters(self, sx):
-        lines = self.wrap_text()
-        total_chars = sum(len(line) for line in lines if line)
-
-        y_offset = 0
-        char_index = 0
-
-        total_stagger_time = 50
-
-        delay_step = total_stagger_time / max(1, total_chars)
-
-        for line in lines:
-            x_offset = 0
-
-            for char in line:
-                character = AnimatedCharacter(
-                    char,
-                    self.x + self.padding + x_offset,
-                    self.y + self.padding + y_offset,
-                    self.font,
-                    (255, 255, 255),
-                    sx,
-                    delay_frames=char_index * delay_step
-                )
-
-                self.characters.append(character)
-                x_offset += self.font.size(char)[0]
-                char_index += 1
-            
-            y_offset += self.font.get_height()
-        
-        width = self.max_width + self.padding * 3
-        height = y_offset + self.padding * 3
-        self.rect = pygame.Rect(self.x, self.y, width, height)
-
-    def update(self):
-        for character in self.characters:
-            character.update()
-
-    def draw(self, screen):
-        pygame.draw.rect(screen, (30, 30, 30), self.rect, border_radius=8)
-        pygame.draw.rect(screen, (255, 255, 255), self.rect, 2, border_radius=8)
-
-        for character in self.characters:
-            character.draw(screen)
-
 #[----------------]#
 #[----MANAGERS----]#
 #[----------------]#
@@ -479,6 +367,7 @@ bug_manager = BugManager(data["environment"], container_bugs, None, bugs_list, e
 bugnet_manager = BugnetManager(data["bugnet"], bugnets_list)
 upgrade_manager = UpgradeManager(sy(63), sx(2335), sy(123))
 phone_manager = PhoneManager("off", load_scaled, scale_position)
+effect_manager = EffectManager(load_json("dictionaries/effectDictionaries.json"), load_scaled, font, sx, sy, screen_width)
 
 #[---------------]#
 #[----OPTIONS----]#
@@ -653,11 +542,8 @@ uniques_button_rect = uniques_button.get_rect(center=(scale_position(2040, 135))
 uniques_label = font("Regular", sx(22)).render("Uniques", True, (255, 255, 255))
 uniques_label_rect = uniques_label.get_rect(center=(scale_position(2040, 137)))
 
-pollen_storm_event_frame = load_scaled("assets/ui/square_frame.png", 74, 74)
 pollen_storm_tint = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
 pollen_storm_tint.fill((255, 255, 0, 40))
-pollen_storm_icon = load_scaled("assets/images/upgradeIcons/pollen_storm_icon.png", 58, 58)
-pollen_storm_counter_font = font("ThinBold", 18)
 
 #[--------------------]#
 #[----BUG_CATCHERS----]#
@@ -697,8 +583,7 @@ while running:
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            if pollen_storm_original_ips is not None:
-                data["insectra_per_second"] = pollen_storm_original_ips
+            effect_manager.clear_all(data)
 
             save_game(data)
             running = False
@@ -748,8 +633,7 @@ while running:
                 current_store = "upgrades"
 
             if confirm_rect.collidepoint(mouse_pos):
-                if pollen_storm_original_ips is not None:
-                    data["insectra_per_second"] = pollen_storm_original_ips
+                effect_manager.clear_all(data)
 
                 save_game(data)
                 running = False
@@ -759,6 +643,7 @@ while running:
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_BACKSLASH:
                 data = default_data.copy()
+                effect_manager.reset_all()
                 save_game(data)
                 popups.append(PopupText((screen_width / 2, screen_height /2), "DATA WIPED", font("Regular", 50), (255, 0, 0), 40))
 
@@ -768,6 +653,14 @@ while running:
 
     dt = clock.tick(60) / 1000
     spawn_delay = base_spawn_delay * data["spawn_rate"]
+
+    effect_manager.update(dt * 1000, data)
+
+    if data["purchases"].get("Pollen Storm") and not effect_manager.is_active("pollen_storm"):
+        pollen_storm_timer += dt * 1000
+        if pollen_storm_timer >= pollen_storm_interval:
+            effect_manager.trigger("pollen_storm", data)
+            pollen_storm_timer = 0
 
     if len(auto_bug_catchers) != data["auto_bug_catchers"]:
         auto_bug_catchers.clear()
@@ -786,34 +679,15 @@ while running:
     bug_per_second_timer += dt * 1000
     if bug_per_second_timer >= 1000:
         bug_per_second_timer = 0
-        if not data["insectra_per_second"] > 0:
-            continue
-        data["currency"] += round(data["insectra_per_second"] * data["environment_multiplier"])
-        popups.append(PopupText((screen_width / 2, sy(200)), f"+{round(data["insectra_per_second"] * data["environment_multiplier"]):,} Insectra", font("Regular", 40), (0, 255, 0), 60))
+        if data["insectra_per_second"] > 0:
+            ips_payout = round(data["insectra_per_second"] * data["environment_multiplier"])
+            data["currency"] += ips_payout
+            popups.append(PopupText((screen_width / 2, sy(200)), f"+{ips_payout:,} Insectra", font("Regular", 40), (0, 255, 0), 60))
 
     autosave_timer += dt * 1000
     if autosave_timer >= autosave_interval:
-        save_game(data)
+        save_game(effect_manager.save_copy(data))
         autosave_timer = 0
-
-    if data["purchases"].get("Pollen Storm"):
-        pollen_storm_timer += dt * 1000
-    
-    if not pollen_storm_active and pollen_storm_timer >= pollen_storm_interval:
-        pollen_storm_active = True
-        pollen_storm_timer = 0
-
-        pollen_storm_original_ips = data["insectra_per_second"]
-
-        data["insectra_per_second"] = round(data["insectra_per_second"] * 1.5)
-
-    if pollen_storm_active and pollen_storm_timer >= pollen_storm_duration:
-        pollen_storm_active = False
-        pollen_storm_timer = 0
-
-        if pollen_storm_original_ips is not None:
-            data["insectra_per_second"] = pollen_storm_original_ips
-            pollen_storm_original_ips = None
 
     if data["settings"]["auto_sell"] and data["owns_auto_sell"]:
         auto_sell_timer += dt * 1000
@@ -928,55 +802,11 @@ while running:
 
     upgrade_manager.draw(upgrade_buttons, screen, data, current_store)
     phone_manager.draw(screen, dt, sy, data, container_manager, container_bugs, load_scaled, bugs_list, popups, scale, font, Bug, PopupText)
+    effect_manager.draw(screen)
     bugnet_manager.draw(screen, data, cursor_icon, cursor_icon_rect, scale, load_scaled)
     container_manager.draw(container_bugs, screen, scale, screen_width, sx)
 
-    hovered_button = None
-
-    for button in upgrade_buttons:
-        if button.visible and button.rect.collidepoint(mouse_pos):
-            hovered_button = button
-            break
-
-    if hovered_button:
-        if last_hovered_button is None or hovered_button != last_hovered_button:
-            description_text = hovered_button.config.get("description", "No Description")
-
-            tooltip_width = sx(300)
-            tooltip_height = sx(150)
-
-            button_rect = hovered_button.rect
-            x = button_rect.left - tooltip_width - sx(75)
-            y = button_rect.top + sy(25)
-
-            x = max(sx(10), x)
-            y = max(sy(10), min(y, screen_height - tooltip_height - sy(10)))
-
-            tooltip = DescriptionBox(
-                description_text,
-                (x, y),
-                font("Regular", 20),
-                sx(300),
-                sx
-            )
-
-            last_hovered_button = hovered_button
-        
-        if tooltip:
-            tooltip.update()
-            tooltip.draw(screen)
-    
-    else:
-        tooltip = None
-        last_hovered_button = None
-
-    if pollen_storm_active:
-        pollen_storm_remaining_time = max(0, (pollen_storm_duration - pollen_storm_timer) / 1000)
-        pollen_storm_counter_text = pollen_storm_counter_font.render(f"{int(pollen_storm_remaining_time)}s", True, (255, 255, 255))
-
-        screen.blit(pollen_storm_event_frame, pollen_storm_event_frame.get_rect(center=(screen_width / 2, sy(135))))
-        screen.blit(pollen_storm_icon, pollen_storm_icon.get_rect(center=(screen_width / 2, sy(135))))
-        screen.blit(pollen_storm_counter_text, pollen_storm_counter_text.get_rect(center=(screen_width / 2, sy(185))))
+    if effect_manager.is_active("pollen_storm"):
         screen.blit(pollen_storm_tint, (0, 0))
 
         if random.random() < 0.3:
@@ -989,6 +819,44 @@ while running:
 
         if p.life <= 0 or p.y > screen_height:
             pollen_storm_particles.remove(p)
+
+
+    hovered_button = None
+
+    for button in upgrade_buttons:
+        if button.visible and button.rect.collidepoint(mouse_pos):
+            hovered_button = button
+            break
+
+    hovered_effect = effect_manager.get_hovered(mouse_pos)
+    hovered = hovered_button or hovered_effect
+
+    if hovered:
+        if last_hovered_button is None or hovered != last_hovered_button:
+            tooltip_width = sx(300)
+            tooltip_height = sx(150)
+
+            if hovered_button:
+                description_text = hovered_button.config.get("description", "No Description")
+                x = hovered_button.rect.left - tooltip_width - sx(75)
+                y = hovered_button.rect.top + sy(25)
+            else:
+                description_text = hovered_effect.description
+                x = hovered_effect.rect.centerx - tooltip_width // 2
+                y = hovered_effect.rect.bottom + sy(45)
+
+            x = max(sx(10), min(x, screen_width - tooltip_width - sx(70)))
+            y = max(sy(10), min(y, screen_height - tooltip_height - sy(10)))
+
+            tooltip = DescriptionBox(description_text, (x, y), font("Regular", 20), sx(300), sx)
+            last_hovered_button = hovered
+
+        if tooltip:
+            tooltip.update()
+            tooltip.draw(screen)
+    else:
+        tooltip = None
+        last_hovered_button = None
 
     for popup in popups:
         popup.draw(screen, data)
@@ -1003,7 +871,7 @@ while running:
     hovering_ui = any(rect.collidepoint(mouse_pos) for _, rect in clickable_rects)
     bugnet_manager.visible = not hovering_ui
 
-    if upgrade_manager.is_hovering(upgrade_buttons, data, mouse_pos) or phone_manager.is_hovering(mouse_pos) or (quit_frame_rect.collidepoint(mouse_pos) and quit_open):
+    if upgrade_manager.is_hovering(upgrade_buttons, data, mouse_pos) or phone_manager.is_hovering(mouse_pos) or (quit_frame_rect.collidepoint(mouse_pos) and quit_open) or effect_manager.is_hovering(mouse_pos):
         bugnet_manager.visible = False
 
     currency_difference = data["currency"] - display_currency

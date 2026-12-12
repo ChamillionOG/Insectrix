@@ -1,0 +1,21 @@
+{
+    "pollen_storm": {
+        "type": "static",
+        "stat": "insectra_per_second",
+        "mode": "add",
+        "value": 25,
+        "duration": 15,
+        "image": "assets/images/upgradeIcons/pollen_storm_icon.png",
+        "description": "Pollen Storm: Insectra per second is boosted by +25"
+    },
+
+    "flower": {
+        "type": "stacking",
+        "stat": "insectra_per_second",
+        "mode": "add",
+        "value": 5,
+        "duration": 3600,
+        "image": "assets/images/placeholder_icon.png",
+        "description": "Frolicking Flowers: "
+    }
+}
