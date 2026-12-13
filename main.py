@@ -20,6 +20,7 @@ from phoneHandler import PhoneManager
 from popupHandler import PopupText
 from effectHandler import EffectManager
 from descriptionBox import DescriptionBox
+from eventHandler import EventHandler
 
 #[------------]#
 #[----DATA----]#
@@ -95,15 +96,6 @@ autosave_interval = 5000
 
 auto_sell_timer = 0
 bug_per_second_timer = 0
-
-pollen_storm_timer = 0
-pollen_storm_interval = 30000
-
-flowers_active = False
-flowers_timer = 0
-flowers_duration = 15000
-flowers_interval = 180000
-flowers_cooldown_timer = 0
 
 popups = []
 screen_bugs = []
@@ -368,6 +360,7 @@ bugnet_manager = BugnetManager(data["bugnet"], bugnets_list)
 upgrade_manager = UpgradeManager(sy(63), sx(2335), sy(123))
 phone_manager = PhoneManager("off", load_scaled, scale_position)
 effect_manager = EffectManager(load_json("dictionaries/effectDictionaries.json"), load_scaled, font, sx, sy, screen_width)
+event_manager = EventHandler()
 
 #[---------------]#
 #[----OPTIONS----]#
@@ -655,12 +648,7 @@ while running:
     spawn_delay = base_spawn_delay * data["spawn_rate"]
 
     effect_manager.update(dt * 1000, data)
-
-    if data["purchases"].get("Pollen Storm") and not effect_manager.is_active("pollen_storm"):
-        pollen_storm_timer += dt * 1000
-        if pollen_storm_timer >= pollen_storm_interval:
-            effect_manager.trigger("pollen_storm", data)
-            pollen_storm_timer = 0
+    event_manager.update(dt, effect_manager, data)
 
     if len(auto_bug_catchers) != data["auto_bug_catchers"]:
         auto_bug_catchers.clear()
@@ -805,6 +793,8 @@ while running:
     effect_manager.draw(screen)
     bugnet_manager.draw(screen, data, cursor_icon, cursor_icon_rect, scale, load_scaled)
     container_manager.draw(container_bugs, screen, scale, screen_width, sx)
+
+    event_manager.update(dt, effect_manager, data)
 
     if effect_manager.is_active("pollen_storm"):
         screen.blit(pollen_storm_tint, (0, 0))

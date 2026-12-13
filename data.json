@@ -1,9 +1,9 @@
 {
-    "bugs": 2,
+    "bugs": 10,
     "max_bugs": 11,
     "spawn_rate": 5,
-    "currency": 999998546,
-    "bugnet": "worn",
+    "currency": 1000000102,
+    "bugnet": "wooden",
     "environment": "swamp",
     "environment_multiplier": 1.25,
     "sprays_bought": 0,
@@ -26,7 +26,7 @@
         "offset": 15,
         "bugs": {
             "bee": 1,
-            "monarch_butterfly": 1
+            "monarch_butterfly": 9
         }
     },
     "settings": {
@@ -43,6 +43,7 @@
         "Pond Access": true,
         "Pollen Storm": true,
         "Pond Blessing": true,
-        "Swamp Access": true
+        "Swamp Access": true,
+        "Wooden Bugnet": true
     }
 }
