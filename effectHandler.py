@@ -7,6 +7,7 @@ class Effect:
         self.stat = config["stat"]
         self.mode = config["mode"] # "multi" or "add"
         self.value = config["value"]
+        self.max_stacks = config["max_stacks"]
         self.duration = config["duration"] * 1000
         self.image = load_scaled(config["image"], 58, 58)
         self.description = config["description"]
@@ -47,8 +48,9 @@ class Effect:
 
     def trigger(self, data):
         if self.type == "stacking":
-            self.stacks += 1
-            self._apply(data)
+            if self.stacks < self.max_stacks:
+                self.stacks += 1
+                self._apply(data)
         elif not self.is_active:
             self.stacks = 1
             self._apply(data)
@@ -70,9 +72,6 @@ class Effect:
         self.stat_change = 0
         self.stacks = 0
         self.timer = 0
-
-    def __repr__(self):
-        return f"Effect({self.name}, stacks={self.stacks}, remaining={self.remaining_time:.1f}s)"
 
 class EffectManager:
     def __init__(self, effects_list, load_scaled, font, sx, sy, screen_width):

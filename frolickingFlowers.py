@@ -1,25 +1,36 @@
-from main import effect_manager
-
+import pygame
 import random
-import math
 
 class Petal:
-    def __init__(self, scale_y, load_scaled):
-        self.y = random.uniform(0, scale_y)
-        self.size = random.uniform(1, 3)
-        self.life = 3000
+    def __init__(self, screen_width, screen_height, scale, image):
+        self.base_image = image
+        self.image = image
+        self.screen_width = screen_width
 
-        self.image = load_scaled("assets/images/placeholder_icon.png", 64, 64)
-        self.rect = self.image.get_rect()
+        self.x = 0.0
+        self.y = random.uniform(0, screen_height / 2)
 
-    def update(self, dt, time):
-        self.y += 0.5 * dt * 60
-        self.x += math.sin((time + self.y) * 0.002) * 0.5
-        self.life -= dt * 60
+        self.speed_x = random.uniform(300, 375) * scale
+        self.speed_y = 100 * scale
+        self.rotation_speed = random.uniform(120, 160)
+        self.angle = random.uniform(0, 360)
+
+        self.rect = self.image.get_rect(center=(self.x, self.y))
+
+    @property
+    def dead(self):
+        return self.rect.left > self.screen_width
+
+    def update(self, dt):
+        self.x += self.speed_x * dt
+        self.y += self.speed_y * 1.5 * dt
+        self.angle += self.rotation_speed * dt
+
+        self.image = pygame.transform.rotate(self.base_image, -self.angle)
+        self.rect = self.image.get_rect(center=(self.x, self.y))
 
     def clicked(self, mouse_pos):
-        if self.rect.collidepoint(mouse_pos):
-            effect_manager.trigger("flower")
+        return self.rect.collidepoint(mouse_pos)
 
     def draw(self, screen):
-        screen.blit(self.image, (0, self.y))
+        screen.blit(self.image, self.rect)

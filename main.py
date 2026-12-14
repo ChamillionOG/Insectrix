@@ -13,7 +13,6 @@ from upgradesHandler import UpgradeButton, UpgradeManager
 from environmentHandler import EnvironmentManager
 from containerHandler import ContainerManager
 from bugnetHandler import BugnetManager
-from pollenStorm import PollenParticle
 from bugHandler import Bug, BugManager
 from bug_catchers import BugCollector
 from phoneHandler import PhoneManager
@@ -21,6 +20,9 @@ from popupHandler import PopupText
 from effectHandler import EffectManager
 from descriptionBox import DescriptionBox
 from eventHandler import EventHandler
+
+from pollenStorm import PollenParticle
+from frolickingFlowers import Petal
 
 #[------------]#
 #[----DATA----]#
@@ -549,6 +551,12 @@ for i in range(data["auto_bug_catchers"]):
     y = screen_height - sy(200)
     auto_bug_catchers.append(BugCollector(bug_collecter_net, (x, y)))
 
+#[--------------]#
+#[----IMAGES----]#
+#[--------------]#
+
+petal_image = load_scaled("assets/images/flower_icon.png", 72, 72)
+
 #[---------------]#
 #[----RUNNING----]#
 #[---------------]#
@@ -583,6 +591,17 @@ while running:
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if data["settings"]["sound_effects"]:
                 clickSFX.play()
+
+            petal_hit = False
+            for p in reversed(flowers_particles):
+                if p.clicked(event.pos):
+                    effect_manager.trigger("flower", data)
+                    flowers_particles.remove(p)
+                    petal_hit = True
+                    break
+
+            if not petal_hit:
+                bug_manager.collect_bug(event.pos, pygame.time.get_ticks(), data, container_manager.rect, bugnet_manager, screen_bugs, popups, scale, font, PopupText)
 
             bug_manager.collect_bug(event.pos, pygame.time.get_ticks(), data, container_manager.rect, bugnet_manager, screen_bugs, popups, scale, font, PopupText)
             upgrade_manager.clicked(upgrade_buttons, mouse_pos, data, scale, popups, font, screen, environment_manager, load_scaled, PopupText, environments_list)
@@ -788,20 +807,16 @@ while running:
     for catcher in auto_bug_catchers:
         catcher.update(screen_bugs, 0.1 + data["catcher_speed"], data, bug_manager.collect_bug, container_manager.rect, bugnet_manager, popups, scale, font, PopupText)
 
-    upgrade_manager.draw(upgrade_buttons, screen, data, current_store)
-    phone_manager.draw(screen, dt, sy, data, container_manager, container_bugs, load_scaled, bugs_list, popups, scale, font, Bug, PopupText)
-    effect_manager.draw(screen)
-    bugnet_manager.draw(screen, data, cursor_icon, cursor_icon_rect, scale, load_scaled)
-    container_manager.draw(container_bugs, screen, scale, screen_width, sx)
-
-    event_manager.update(dt, effect_manager, data)
-
     if effect_manager.is_active("pollen_storm"):
         screen.blit(pollen_storm_tint, (0, 0))
 
         if random.random() < 0.3:
             x = random.randint(0, screen_width)
             pollen_storm_particles.append(PollenParticle(x, -10))
+
+    if event_manager.is_active("flower", effect_manager):
+        if random.random() < 1.2 * dt:
+            flowers_particles.append(Petal(screen_width, screen_height, scale, petal_image))
     
     for p in pollen_storm_particles[:]:
         p.update(dt, pygame.time.get_ticks())
@@ -810,6 +825,18 @@ while running:
         if p.life <= 0 or p.y > screen_height:
             pollen_storm_particles.remove(p)
 
+    for p in flowers_particles[:]:
+        p.update(dt)
+        p.draw(screen)
+
+        if p.dead:
+            flowers_particles.remove(p)
+
+    upgrade_manager.draw(upgrade_buttons, screen, data, current_store)
+    phone_manager.draw(screen, dt, sy, data, container_manager, container_bugs, load_scaled, bugs_list, popups, scale, font, Bug, PopupText)
+    effect_manager.draw(screen)
+    bugnet_manager.draw(screen, data, cursor_icon, cursor_icon_rect, scale, load_scaled)
+    container_manager.draw(container_bugs, screen, scale, screen_width, sx)
 
     hovered_button = None
 
@@ -861,7 +888,9 @@ while running:
     hovering_ui = any(rect.collidepoint(mouse_pos) for _, rect in clickable_rects)
     bugnet_manager.visible = not hovering_ui
 
-    if upgrade_manager.is_hovering(upgrade_buttons, data, mouse_pos) or phone_manager.is_hovering(mouse_pos) or (quit_frame_rect.collidepoint(mouse_pos) and quit_open) or effect_manager.is_hovering(mouse_pos):
+    hovering_petal = any(p.clicked(mouse_pos) for p in flowers_particles)
+
+    if upgrade_manager.is_hovering(upgrade_buttons, data, mouse_pos) or phone_manager.is_hovering(mouse_pos) or (quit_frame_rect.collidepoint(mouse_pos) and quit_open) or effect_manager.is_hovering(mouse_pos) or hovering_petal:
         bugnet_manager.visible = False
 
     currency_difference = data["currency"] - display_currency

@@ -4,6 +4,7 @@
         "stat": "insectra_per_second",
         "mode": "add",
         "value": 25,
+        "max_stacks": 1,
         "duration": 15,
         "image": "assets/images/upgradeIcons/pollen_storm_icon.png",
         "description": "Pollen Storm: Insectra per second is boosted by +25"
@@ -14,8 +15,9 @@
         "stat": "insectra_per_second",
         "mode": "add",
         "value": 5,
-        "duration": 3600,
-        "image": "assets/images/placeholder_icon.png",
-        "description": "Frolicking Flowers: "
+        "max_stacks": 10,
+        "duration": 1200,
+        "image": "assets/images/upgradeIcons/frolicking_flowers_icon.png",
+        "description": "Frolicking Flowers: Total Insectra earned boosted by x1.15 (Max Stack: 10)"
     }
 }

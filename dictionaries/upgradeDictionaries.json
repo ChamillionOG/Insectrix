@@ -254,7 +254,7 @@
 
         {
             "name": "Frolicking Flowers",
-            "icon": "assets/images/placeholder_icon.png",
+            "icon": "assets/images/upgradeIcons/frolicking_flowers_icon.png",
             "cost": 1001,
             "data": "owns_flowers",
             "amount": null,
