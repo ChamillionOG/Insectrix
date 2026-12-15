@@ -1,14 +1,15 @@
 {
-    "bugs": 10,
+    "bugs": 4,
     "max_bugs": 11,
     "spawn_rate": 5,
-    "currency": 1000021654,
+    "currency": 1000025018,
     "bugnet": "wooden",
     "environment": "swamp",
     "environment_multiplier": 1.25,
+    "effect_multiplier": 1.0,
     "sprays_bought": 0,
     "pollen_bought": 0,
-    "resonance_bought": 1,
+    "resonance_bought": 7,
     "collectors_bought": 1,
     "clocks_bought": 0,
     "turbos_bought": 0,
@@ -18,14 +19,14 @@
     "auto_sell_interval": 15000,
     "auto_bug_catchers": 0,
     "catcher_speed": 2,
-    "insectra_per_second": 1,
+    "insectra_per_second": 7,
     "insectra_per_bug": 51,
     "container": {
         "type": "small_jar",
         "capacity": 10,
         "offset": 15,
         "bugs": {
-            "monarch_butterfly": 10
+            "monarch_butterfly": 4
         }
     },
     "settings": {

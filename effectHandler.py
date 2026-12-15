@@ -34,14 +34,16 @@ class Effect:
         else:
             change = self.value
 
-        if isinstance(data[self.stat], int):
+        if isinstance(data[self.stat], int) and float(self.value).is_integer():
             change = round(change)
+        else:
+            change = round(change, 2)
 
-        data[self.stat] += change
-        self.stat_change += change
+        data[self.stat] = round(data[self.stat] + change, 2)
+        self.stat_change = round(self.stat_change + change, 2)
 
     def _revert(self, data):
-        data[self.stat] -= self.stat_change
+        data[self.stat] = round(data[self.stat] - self.stat_change, 2)
         self.stat_change = 0
         self.stacks = 0
         self.timer = 0

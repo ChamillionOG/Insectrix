@@ -38,6 +38,7 @@ default_data = {
     "bugnet": "worn",
     "environment": "forest",
     "environment_multiplier": 1,
+    "effect_multiplier": 1,
     "sprays_bought": 0,
     "pollen_bought": 0,
     "resonance_bought": 0,
@@ -687,7 +688,7 @@ while running:
     if bug_per_second_timer >= 1000:
         bug_per_second_timer = 0
         if data["insectra_per_second"] > 0:
-            ips_payout = round(data["insectra_per_second"] * data["environment_multiplier"])
+            ips_payout = round(data["insectra_per_second"] * data["environment_multiplier"] * data["effect_multiplier"])
             data["currency"] += ips_payout
             popups.append(PopupText((screen_width / 2, sy(200)), f"+{ips_payout:,} Insectra", font("Regular", 40), (0, 255, 0), 60))
 
@@ -710,7 +711,7 @@ while running:
 
             for bug_name, amount in data["container"]["bugs"].items():
                 bug_value = bugs_list[bug_name]["value"]
-                total += round(((bug_value + data["insectra_per_bug"]) * amount) * data["environment_multiplier"])
+                total += round(((bug_value + data["insectra_per_bug"]) * amount) * data["environment_multiplier"] * data["effect_multiplier"])
 
             if data["owns_profit_booster_one"]:
                 total = round(total * 1.5)

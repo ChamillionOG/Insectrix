@@ -12,12 +12,12 @@
 
     "flower": {
         "type": "stacking",
-        "stat": "insectra_per_second",
+        "stat": "effect_multiplier",
         "mode": "add",
-        "value": 5,
+        "value": 0.15,
         "max_stacks": 10,
         "duration": 1200,
         "image": "assets/images/upgradeIcons/frolicking_flowers_icon.png",
-        "description": "Frolicking Flowers: Total Insectra earned boosted by x1.15 (Max Stack: 10)"
+        "description": "Frolicking Flowers: Each stack boosts total Insectra earned by x1.15 (Max Stack: 10)"
     }
 }
