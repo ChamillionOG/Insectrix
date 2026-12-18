@@ -27,7 +27,7 @@ class ContainerManager:
             for _ in range(amount):
                 self.add_bug(container_bugs, bug_data, load_scaled, Bug)
 
-        capacity = data["container"]["capacity"]
+        capacity = data["container"]["capacity"] + data["bonus_capacity"]
 
         inner_rect = self.rect
         inner_height = inner_rect.height - (125 * scale)

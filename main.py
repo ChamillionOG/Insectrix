@@ -34,6 +34,7 @@ default_data = {
     "bugs": 0,
     "max_bugs": 1,
     "spawn_rate": 5,
+    "bonus_capacity": 0,
     "currency": 0,
     "bugnet": "worn",
     "environment": "forest",
@@ -120,6 +121,12 @@ pygame.font.init()
 pygame.mouse.set_visible(False)
 pygame.display.set_caption("Insectrix")
 pygame.display.set_icon(pygame.image.load("assets/images/gameIcon.png"))
+
+# Statistics
+
+from statistics import StatisticsOverlay
+
+stats_overlay = StatisticsOverlay(20, 20)
 
 clickSFX = pygame.mixer.Sound("sounds/click.wav")
 clickSFX.set_volume(0.1)
@@ -290,7 +297,7 @@ def main_menu(screen, screen_width, screen_height, cursor_icon, cursor_icon_rect
             if black_screen_rect.y > -13:
                 return
 
-        for event in pygame.event.get():
+        for event in pygame.event.get(): 
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
@@ -519,10 +526,19 @@ cancel_rect = pygame.Rect(0, 0, 0, 0)
 #[----UPGRADES----]#
 #[----------------]#
 
-for upgrade in upgrades_list["upgrades"]:
-    upgrade_buttons.append(UpgradeButton(scale_position(2335, 50), upgrade, load_scaled, font, scale, data))
+def load_upgrades():
+    upgrade_buttons.clear()
 
-upgrade_manager.organize_buttons(upgrade_buttons)
+    environment = data["environment"]
+
+    available_upgrades = (upgrades_list["global"] + upgrades_list[environment])
+
+    for upgrade in available_upgrades:
+        upgrade_buttons.append(UpgradeButton(scale_position(2335, 50), upgrade, load_scaled, font, scale, data))
+
+    upgrade_manager.organize_buttons(upgrade_buttons)
+
+load_upgrades()
 
 current_store = "upgrades"
 
@@ -584,6 +600,7 @@ while running:
     mouse_pos = pygame.mouse.get_pos()
 
     for event in pygame.event.get():
+        stats_overlay.handle_event(event)
         if event.type == pygame.QUIT:
             effect_manager.clear_all(data)
 
@@ -689,6 +706,7 @@ while running:
         bug_per_second_timer = 0
         if data["insectra_per_second"] > 0:
             ips_payout = round(data["insectra_per_second"] * data["environment_multiplier"] * data["effect_multiplier"])
+            stats_overlay.add_earnings(ips_payout)
             data["currency"] += ips_payout
             popups.append(PopupText((screen_width / 2, sy(200)), f"+{ips_payout:,} Insectra", font("Regular", 40), (0, 255, 0), 60))
 
@@ -717,7 +735,8 @@ while running:
                 total = round(total * 1.5)
 
             if total > 0:
-                data["currency"] += total 
+                stats_overlay.add_earnings(total)
+                data["currency"] += total
                 data["container"]["bugs"] = {}
                 data["bugs"] = 0
 
@@ -751,6 +770,9 @@ while running:
         environment_manager.current_environment = new_environment
         environment_manager.environment_name = new_environment
         environment_manager.load_environment(load_scaled, data)
+
+        load_upgrades()
+
         current_environment = new_environment
     
     environment_manager.draw(screen)
@@ -834,7 +856,7 @@ while running:
             flowers_particles.remove(p)
 
     upgrade_manager.draw(upgrade_buttons, screen, data, current_store)
-    phone_manager.draw(screen, dt, sy, data, container_manager, container_bugs, load_scaled, bugs_list, popups, scale, font, Bug, PopupText)
+    phone_manager.draw(screen, dt, sy, data, container_manager, container_bugs, load_scaled, bugs_list, popups, scale, font, Bug, PopupText, stats_overlay)
     effect_manager.draw(screen)
     bugnet_manager.draw(screen, data, cursor_icon, cursor_icon_rect, scale, load_scaled)
     container_manager.draw(container_bugs, screen, scale, screen_width, sx)
@@ -958,4 +980,5 @@ while running:
     environment_manager.change_environment(screen.get_width(), screen.get_height(), upgrade_manager, upgrade_buttons, load_scaled, data)
     environment_manager.draw_white_screen(screen)
 
+    stats_overlay.draw(screen)
     pygame.display.flip()

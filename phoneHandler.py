@@ -68,7 +68,7 @@ class PhoneManager:
                 self.image = self.phone_off
                 self.target_y = self.off_position[1]
 
-    def draw(self, screen, dt, sy, data, container_manager, container_bugs, load_scaled, bugs_list, popups, scale, font, Bug, PopupText):
+    def draw(self, screen, dt, sy, data, container_manager, container_bugs, load_scaled, bugs_list, popups, scale, font, Bug, PopupText, stats_overlay):
         speed = sy(20)
 
         if self.rect.bottom < self.target_y:
@@ -95,7 +95,8 @@ class PhoneManager:
                 for bug_name, amount in data["container"]["bugs"].items():
                     bug_value = bugs_list[bug_name]["value"]
                     total += round(((bug_value + data["insectra_per_bug"]) * amount) * data["environment_multiplier"] * data["effect_multiplier"])
-                    
+
+                stats_overlay.add_earnings(total)
                 data["currency"] += total
                 data["container"]["bugs"] = {}
                 data["bugs"] = 0

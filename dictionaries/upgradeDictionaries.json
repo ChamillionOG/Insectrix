@@ -1,5 +1,6 @@
+
 {
-    "upgrades": [
+    "global": [
         {
             "name": "Pollen Bottle",
             "icon": "assets/images/upgradeIcons/pollen_icon.png",
@@ -7,11 +8,9 @@
             "data": "spawn_rate",
             "amount": "pollen_bought",
             "must_own": null,
-            "environment": null,
             "one_time": false,
             "description": "A concentrated burst of pollen that attracts more bugs to your area. Nature's bait, bottled. Increases Spawn Rate By 1%."
         },
-
         {
             "name": "Florescent Spray",
             "icon": "assets/images/upgradeIcons/spraycan_icon.png",
@@ -19,11 +18,9 @@
             "data": "max_bugs",
             "amount": "sprays_bought",
             "must_own": null,
-            "environment": null,
             "one_time": false,
             "description": "A glowing mist that lures and sustains more bugs at once. Increases Max Bugs By 1."
         },
-
         {
             "name": "Hive Resonance",
             "icon": "assets/images/upgradeIcons/insectra_per_second_icon.png",
@@ -31,11 +28,9 @@
             "data": "insectra_per_second",
             "amount": "resonance_bought",
             "must_own": null,
-            "environment": null,
             "one_time": false,
             "description": "Synchronize with the rhythm of the hive to steadily generate insectra over time. Increases Insectra Per Second By 1."
         },
-
         {
             "name": "Collector's Dividend",
             "icon": "assets/images/upgradeIcons/insectra_per_bug_icon.png",
@@ -43,11 +38,9 @@
             "data": "insectra_per_bug",
             "amount": "collectors_bought",
             "must_own": null,
-            "environment": null,
             "one_time": false,
             "description": "Every bug becomes more valuable. Smart collecting pays off. Increases Insectra Per Bug By 1."
         },
-
         {
             "name": "Clockwork",
             "icon": "assets/images/upgradeIcons/sell_timer_icon.png",
@@ -55,11 +48,9 @@
             "data": "auto_sell_interval",
             "amount": "clocks_bought",
             "must_own": "Auto Sell",
-            "environment": null,
             "one_time": false,
             "description": "Fine-tuned mechanics improve your auto-sell timing. Precision means profit. Decreases Auto Sell Interval By 0.1 Seconds."
         },
-
         {
             "name": "Turboflux",
             "icon": "assets/images/upgradeIcons/turboflux_icon.png",
@@ -67,11 +58,9 @@
             "data": "catcher_speed",
             "amount": "turbos_bought",
             "must_own": "Bionic Bugnet",
-            "environment": null,
             "one_time": false,
             "description": "Supercharge your bugnet with high-speed energy flow. Catch faster than ever. Increases Auto Bug Catcher Speed By 10%."
         },
-
         {
             "name": "Wooden Bugnet",
             "icon": "assets/images/upgradeIcons/wooden_bugnet_icon.png",
@@ -79,11 +68,9 @@
             "data": "bugnet",
             "amount": null,
             "must_own": null,
-            "environment": null,
             "one_time": true,
             "description": "A simple but reliable starter net. Every collector begins somewhere."
         },
-
         {
             "name": "Sturdy Bugnet",
             "icon": "assets/images/upgradeIcons/sturdy_bugnet_icon.png",
@@ -91,11 +78,9 @@
             "data": "bugnet",
             "amount": null,
             "must_own": "Wooden Bugnet",
-            "environment": null,
             "one_time": true,
             "description": "Reinforced for durability and efficiency. Built for serious bug catching."
         },
-
         {
             "name": "Medium Jar",
             "icon": "assets/images/upgradeIcons/medium_jar_icon.png",
@@ -103,11 +88,12 @@
             "data": "container",
             "amount": null,
             "must_own": null,
-            "environment": null,
             "one_time": true,
             "description": "A larger container to hold more bugs before selling. Less waste, more gain."
-        },
+        }
+    ],
 
+    "forest": [
         {
             "name": "Basic Sell Plan",
             "icon": "assets/images/upgradeIcons/truck_icon.png",
@@ -115,11 +101,9 @@
             "data": "sell_plan",
             "amount": null,
             "must_own": null,
-            "environment": "forest",
             "one_time": true,
             "description": "Establish a simple system to convert your bugs into profit efficiently."
         },
-
         {
             "name": "Butterfly Mural",
             "icon": "assets/images/upgradeIcons/butterfly_mural_upgrade_icon.png",
@@ -127,35 +111,49 @@
             "data": "max_bugs",
             "amount": null,
             "must_own": null,
-            "environment": "forest",
             "one_time": true,
             "description": "A vibrant display that attracts more bugs to your environment."
         },
-
         {
-            "name": "Auto Sell",
-            "icon": "assets/images/upgradeIcons/auto_sell_icon.png",
+            "name": "Nectar Collector",
+            "icon": "assets/images/placeholder_icon.png",
+            "cost": 150,
+            "data": "insectra_per_bug",
+            "amount": 2,
+            "must_own": null,
+            "one_time": true,
+            "description": "Increases Insectra per second by 2."
+        },
+        {
+            "name": "Butterfly Garden",
+            "icon": "assets/images/placeholder_icon.png",
+            "cost": 200,
+            "data": "max_bugs",
+            "amount": 5,
+            "must_own": null,
+            "one_time": true,
+            "description": "Increases max bugs by 5."
+        },
+        {
+            "name": "Honeycomb Storage",
+            "icon": "assets/images/placeholder_icon.png",
+            "cost": 250,
+            "data": "bonus_capacity",
+            "amount": 4,
+            "must_own": null,
+            "one_time": true,
+            "description": "Container can hold 4 extra bugs."
+        },
+        {
+            "name": "Flower Fiesta",
+            "icon": "assets/images/placeholder_icon.png",
             "cost": 300,
-            "data": "owns_auto_sell",
-            "amount": null,
+            "data": "insectra_per_second",
+            "amount": 3,
             "must_own": null,
-            "environment": "pond",
             "one_time": true,
-            "description": "Automate your income. Bugs are sold instantly without lifting a finger."
+            "description": "Increases Insectra per second by 3."
         },
-
-        {
-            "name": "Bionic Bugnet",
-            "icon": "assets/images/upgradeIcons/bionic_bugnet_icon.png",
-            "cost": 500,
-            "data": "auto_bug_catchers",
-            "amount": null,
-            "must_own": null,
-            "environment": "pond",
-            "one_time": true,
-            "description": "A mechanical marvel that catches bugs automatically. Sit back and watch it work."
-        },
-
         {
             "name": "Pond Access",
             "icon": "assets/images/upgradeIcons/pond_icon.png",
@@ -163,11 +161,32 @@
             "data": "environment",
             "amount": null,
             "must_own": "Basic Sell Plan",
-            "environment": "forest",
             "one_time": true,
             "description": "Unlock a new ecosystem filled with rare and valuable bugs."
-        },
+        }
+    ],
 
+    "pond": [
+        {
+            "name": "Auto Sell",
+            "icon": "assets/images/upgradeIcons/auto_sell_icon.png",
+            "cost": 300,
+            "data": "owns_auto_sell",
+            "amount": null,
+            "must_own": null,
+            "one_time": true,
+            "description": "Automate your income. Bugs are sold instantly without lifting a finger."
+        },
+        {
+            "name": "Bionic Bugnet",
+            "icon": "assets/images/upgradeIcons/bionic_bugnet_icon.png",
+            "cost": 500,
+            "data": "auto_bug_catchers",
+            "amount": null,
+            "must_own": null,
+            "one_time": true,
+            "description": "A mechanical marvel that catches bugs automatically. Sit back and watch it work."
+        },
         {
             "name": "Pollen Storm",
             "icon": "assets/images/upgradeIcons/pollen_storm_icon.png",
@@ -175,11 +194,9 @@
             "data": "insectra_per_bug",
             "amount": null,
             "must_own": null,
-            "environment": "pond",
             "one_time": true,
             "description": "Unleash a chaotic surge of pollen that dramatically boosts bug value."
         },
-
         {
             "name": "Kaleidoscope",
             "icon": "assets/images/upgradeIcons/kaleidoscope_icon.png",
@@ -187,11 +204,9 @@
             "data": "insectra_per_second",
             "amount": null,
             "must_own": null,
-            "environment": "pond",
             "one_time": true,
             "description": "A mesmerizing effect that amplifies your passive insectra generation."
         },
-
         {
             "name": "Profit Boost I",
             "icon": "assets/images/upgradeIcons/profit_booster_one_icon.png",
@@ -199,11 +214,9 @@
             "data": "owns_profit_booster_one",
             "amount": null,
             "must_own": null,
-            "environment": "pond",
             "one_time": true,
             "description": "A powerful boost that increases your overall earnings across the board."
         },
-
         {
             "name": "Training Manual",
             "icon": "assets/images/upgradeIcons/training_manual_icon.png",
@@ -211,11 +224,9 @@
             "data": "catcher_speed",
             "amount": null,
             "must_own": "Bionic Bugnet",
-            "environment": "pond",
             "one_time": true,
             "description": "Sharpen your technique to improve bug-catching speed instantly."
         },
-
         {
             "name": "Pond Blessing",
             "icon": "assets/images/upgradeIcons/pond_icon.png",
@@ -223,11 +234,19 @@
             "data": "environment_multiplier",
             "amount": null,
             "must_own": "Pond Access",
-            "environment": "pond",
             "one_time": true,
             "description": "The pond's energy enhances all your gains. Nature itself works in your favor."
         },
-
+        {
+            "name": "Dragonfly Accelerator",
+            "icon": "assets/images/placeholder_icon.png",
+            "cost": 1500,
+            "data": "catcher_speed",
+            "amount": 0.5,
+            "must_own": null,
+            "one_time": true,
+            "description": "Increases auto-bug-catcher speed by 0.5."
+        },
         {
             "name": "Swamp Access",
             "icon": "assets/images/upgradeIcons/swamp_icon.png",
@@ -235,11 +254,12 @@
             "data": "environment",
             "amount": null,
             "must_own": "Pond Blessing",
-            "environment": "pond",
             "one_time": true,
             "description": "Unlock a new ecosystem filled with rare and valuable bugs."
-        },
+        }
+    ],
 
+    "swamp": [
         {
             "name": "Nectar",
             "icon": "assets/images/placeholder_icon.png",
@@ -247,11 +267,27 @@
             "data": "insectra_per_bug",
             "amount": null,
             "must_own": null,
-            "environment": "swamp",
             "one_time": true,
             "description": "A sweet and sticky substance that makes bugs more valuable."
         },
-
+        {
+            "name": "Firefly Lantern",
+            "icon": "assets/images/placeholder_icon.png",
+            "data": "insectra_per_bug",
+            "amount": 15,
+            "must_own": null,
+            "one_time": true,
+            "description": "Increases Insectra per bug by 15."
+        },
+        {
+            "name": "Lilypad",
+            "icon": "assets/images/placeholder_icon.png",
+            "data": "max_bugs",
+            "amount": 10,
+            "must_own": null,
+            "one_time": true,
+            "description": "Increases max bugs by 10."
+        },
         {
             "name": "Frolicking Flowers",
             "icon": "assets/images/upgradeIcons/frolicking_flowers_icon.png",
@@ -259,11 +295,9 @@
             "data": "owns_flowers",
             "amount": null,
             "must_own": null,
-            "environment": "swamp",
             "one_time": true,
             "description": "Flowers gently breeze across your environment, catching them grants benefits."
         },
-
         {
             "name": "Swamp Blessing",
             "icon": "assets/images/upgradeIcons/swamp_icon.png",
@@ -271,7 +305,6 @@
             "data": "environment_multiplier",
             "amount": null,
             "must_own": "Swamp Access",
-            "environment": "swamp",
             "one_time": true,
             "description": "The swamp's energy enhances all your gains. Nature itself works in your favor."
         }

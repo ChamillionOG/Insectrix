@@ -20,7 +20,7 @@ class UpgradeButton:
         self.data = self.config["data"]
         self.amount = self.config["amount"]
         self.requirement = self.config["must_own"]
-        self.environment = self.config["environment"]
+        self.environment = self.config.get("environment")
         self.one_time = self.config["one_time"]
         self.description = self.config["description"]
 
