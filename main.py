@@ -20,6 +20,7 @@ from popupHandler import PopupText
 from effectHandler import EffectManager
 from descriptionBox import DescriptionBox
 from eventHandler import EventHandler
+from windspinner import WindSpinner
 
 from pollenStorm import PollenParticle
 from frolickingFlowers import Petal
@@ -371,6 +372,7 @@ upgrade_manager = UpgradeManager(sy(63), sx(2335), sy(123))
 phone_manager = PhoneManager("off", load_scaled, scale_position)
 effect_manager = EffectManager(load_json("dictionaries/effectDictionaries.json"), load_scaled, font, sx, sy, screen_width)
 event_manager = EventHandler()
+spinner_manager = WindSpinner(screen_width, screen_height, load_scaled, sx)
 
 #[---------------]#
 #[----OPTIONS----]#
@@ -855,9 +857,12 @@ while running:
         if p.dead:
             flowers_particles.remove(p)
 
+    spinner_manager.update(dt)
+
     upgrade_manager.draw(upgrade_buttons, screen, data, current_store)
     phone_manager.draw(screen, dt, sy, data, container_manager, container_bugs, load_scaled, bugs_list, popups, scale, font, Bug, PopupText, stats_overlay)
     effect_manager.draw(screen)
+    spinner_manager.draw(screen)
     bugnet_manager.draw(screen, data, cursor_icon, cursor_icon_rect, scale, load_scaled)
     container_manager.draw(container_bugs, screen, scale, screen_width, sx)
 

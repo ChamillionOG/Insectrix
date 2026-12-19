@@ -1,15 +1,15 @@
 {
-    "bugs": 0,
+    "bugs": 1,
     "max_bugs": 1,
-    "spawn_rate": 5,
+    "spawn_rate": 4.99,
     "bonus_capacity": 0,
-    "currency": 0,
+    "currency": 2,
     "bugnet": "worn",
-    "environment": "forest",
+    "environment": "pond",
     "environment_multiplier": 1,
     "effect_multiplier": 1,
     "sprays_bought": 0,
-    "pollen_bought": 0,
+    "pollen_bought": 1,
     "resonance_bought": 0,
     "collectors_bought": 0,
     "clocks_bought": 0,
@@ -26,7 +26,9 @@
         "type": "small_jar",
         "capacity": 10,
         "offset": 15,
-        "bugs": {}
+        "bugs": {
+            "bee": 1
+        }
     },
     "settings": {
         "sound_effects": true,

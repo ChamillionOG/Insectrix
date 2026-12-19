@@ -248,6 +248,16 @@
             "description": "Increases auto-bug-catcher speed by 0.5."
         },
         {
+            "name": "Wind Spinners",
+            "icon": "assets/images/spinner_fan.png",
+            "cost": 1750,
+            "data": "spawn_rate",
+            "amount": 0.1,
+            "must_own": null,
+            "one_time": true,
+            "description": "Four wind spinners use a gentle breeze to attract more bugs. Increases spawn rate by 10%."
+        },
+        {
             "name": "Swamp Access",
             "icon": "assets/images/upgradeIcons/swamp_icon.png",
             "cost": 5000,
