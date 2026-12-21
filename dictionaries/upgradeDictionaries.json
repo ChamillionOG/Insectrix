@@ -14,7 +14,7 @@
         {
             "name": "Florescent Spray",
             "icon": "assets/images/upgradeIcons/spraycan_icon.png",
-            "cost": 10,
+            "cost": 15,
             "data": "max_bugs",
             "amount": "sprays_bought",
             "must_own": null,
@@ -24,7 +24,7 @@
         {
             "name": "Hive Resonance",
             "icon": "assets/images/upgradeIcons/insectra_per_second_icon.png",
-            "cost": 25,
+            "cost": 30,
             "data": "insectra_per_second",
             "amount": "resonance_bought",
             "must_own": null,
@@ -34,7 +34,7 @@
         {
             "name": "Collector's Dividend",
             "icon": "assets/images/upgradeIcons/insectra_per_bug_icon.png",
-            "cost": 50,
+            "cost": 60,
             "data": "insectra_per_bug",
             "amount": "collectors_bought",
             "must_own": null,
@@ -44,7 +44,7 @@
         {
             "name": "Clockwork",
             "icon": "assets/images/upgradeIcons/sell_timer_icon.png",
-            "cost": 100,
+            "cost": 125,
             "data": "auto_sell_interval",
             "amount": "clocks_bought",
             "must_own": "Auto Sell",
@@ -54,7 +54,7 @@
         {
             "name": "Turboflux",
             "icon": "assets/images/upgradeIcons/turboflux_icon.png",
-            "cost": 200,
+            "cost": 250,
             "data": "catcher_speed",
             "amount": "turbos_bought",
             "must_own": "Bionic Bugnet",
@@ -74,7 +74,7 @@
         {
             "name": "Sturdy Bugnet",
             "icon": "assets/images/upgradeIcons/sturdy_bugnet_icon.png",
-            "cost": 50,
+            "cost": 75,
             "data": "bugnet",
             "amount": null,
             "must_own": "Wooden Bugnet",
@@ -84,7 +84,7 @@
         {
             "name": "Medium Jar",
             "icon": "assets/images/upgradeIcons/medium_jar_icon.png",
-            "cost": 50,
+            "cost": 75,
             "data": "container",
             "amount": null,
             "must_own": null,
@@ -97,7 +97,7 @@
         {
             "name": "Basic Sell Plan",
             "icon": "assets/images/upgradeIcons/truck_icon.png",
-            "cost": 75,
+            "cost": 100,
             "data": "sell_plan",
             "amount": null,
             "must_own": null,
@@ -107,7 +107,7 @@
         {
             "name": "Butterfly Mural",
             "icon": "assets/images/upgradeIcons/butterfly_mural_upgrade_icon.png",
-            "cost": 100,
+            "cost": 150,
             "data": "max_bugs",
             "amount": null,
             "must_own": null,
@@ -116,8 +116,8 @@
         },
         {
             "name": "Nectar Collector",
-            "icon": "assets/images/placeholder_icon.png",
-            "cost": 150,
+            "icon": "assets/images/upgradeIcons/nectar_giver.png",
+            "cost": 200,
             "data": "insectra_per_bug",
             "amount": 2,
             "must_own": null,
@@ -126,8 +126,8 @@
         },
         {
             "name": "Butterfly Garden",
-            "icon": "assets/images/placeholder_icon.png",
-            "cost": 200,
+            "icon": "assets/images/upgradeIcons/butterfly_garden.png",
+            "cost": 250,
             "data": "max_bugs",
             "amount": 5,
             "must_own": null,
@@ -136,8 +136,8 @@
         },
         {
             "name": "Honeycomb Storage",
-            "icon": "assets/images/placeholder_icon.png",
-            "cost": 250,
+            "icon": "assets/images/upgradeIcons/honeycomb_storage.png",
+            "cost": 300,
             "data": "bonus_capacity",
             "amount": 4,
             "must_own": null,
@@ -146,8 +146,8 @@
         },
         {
             "name": "Flower Fiesta",
-            "icon": "assets/images/placeholder_icon.png",
-            "cost": 300,
+            "icon": "assets/images/upgradeIcons/frolicking_flowers_icon.png",
+            "cost": 400,
             "data": "insectra_per_second",
             "amount": 3,
             "must_own": null,
@@ -157,7 +157,7 @@
         {
             "name": "Pond Access",
             "icon": "assets/images/upgradeIcons/pond_icon.png",
-            "cost": 1000,
+            "cost": 750,
             "data": "environment",
             "amount": null,
             "must_own": "Basic Sell Plan",
@@ -170,7 +170,7 @@
         {
             "name": "Auto Sell",
             "icon": "assets/images/upgradeIcons/auto_sell_icon.png",
-            "cost": 300,
+            "cost": 500,
             "data": "owns_auto_sell",
             "amount": null,
             "must_own": null,
@@ -180,7 +180,7 @@
         {
             "name": "Bionic Bugnet",
             "icon": "assets/images/upgradeIcons/bionic_bugnet_icon.png",
-            "cost": 500,
+            "cost": 800,
             "data": "auto_bug_catchers",
             "amount": null,
             "must_own": null,
@@ -190,7 +190,7 @@
         {
             "name": "Pollen Storm",
             "icon": "assets/images/upgradeIcons/pollen_storm_icon.png",
-            "cost": 999,
+            "cost": 1200,
             "data": "insectra_per_bug",
             "amount": null,
             "must_own": null,
@@ -200,7 +200,7 @@
         {
             "name": "Kaleidoscope",
             "icon": "assets/images/upgradeIcons/kaleidoscope_icon.png",
-            "cost": 999,
+            "cost": 1500,
             "data": "insectra_per_second",
             "amount": null,
             "must_own": null,
@@ -210,7 +210,7 @@
         {
             "name": "Profit Boost I",
             "icon": "assets/images/upgradeIcons/profit_booster_one_icon.png",
-            "cost": 999,
+            "cost": 2000,
             "data": "owns_profit_booster_one",
             "amount": null,
             "must_own": null,
@@ -220,7 +220,7 @@
         {
             "name": "Training Manual",
             "icon": "assets/images/upgradeIcons/training_manual_icon.png",
-            "cost": 1,
+            "cost": 400,
             "data": "catcher_speed",
             "amount": null,
             "must_own": "Bionic Bugnet",
@@ -230,7 +230,7 @@
         {
             "name": "Pond Blessing",
             "icon": "assets/images/upgradeIcons/pond_icon.png",
-            "cost": 1250,
+            "cost": 2500,
             "data": "environment_multiplier",
             "amount": null,
             "must_own": "Pond Access",
@@ -240,7 +240,7 @@
         {
             "name": "Dragonfly Accelerator",
             "icon": "assets/images/placeholder_icon.png",
-            "cost": 1500,
+            "cost": 2000,
             "data": "catcher_speed",
             "amount": 0.5,
             "must_own": null,
@@ -250,7 +250,7 @@
         {
             "name": "Wind Spinners",
             "icon": "assets/images/spinner_fan.png",
-            "cost": 1750,
+            "cost": 2250,
             "data": "spawn_rate",
             "amount": 0.1,
             "must_own": null,
@@ -260,7 +260,7 @@
         {
             "name": "Swamp Access",
             "icon": "assets/images/upgradeIcons/swamp_icon.png",
-            "cost": 5000,
+            "cost": 10000,
             "data": "environment",
             "amount": null,
             "must_own": "Pond Blessing",
@@ -273,7 +273,7 @@
         {
             "name": "Nectar",
             "icon": "assets/images/placeholder_icon.png",
-            "cost": 1000,
+            "cost": 2500,
             "data": "insectra_per_bug",
             "amount": null,
             "must_own": null,
@@ -283,6 +283,7 @@
         {
             "name": "Firefly Lantern",
             "icon": "assets/images/placeholder_icon.png",
+            "cost": 3500,
             "data": "insectra_per_bug",
             "amount": 15,
             "must_own": null,
@@ -292,6 +293,7 @@
         {
             "name": "Lilypad",
             "icon": "assets/images/placeholder_icon.png",
+            "cost": 3000,
             "data": "max_bugs",
             "amount": 10,
             "must_own": null,
@@ -301,7 +303,7 @@
         {
             "name": "Frolicking Flowers",
             "icon": "assets/images/upgradeIcons/frolicking_flowers_icon.png",
-            "cost": 1001,
+            "cost": 4000,
             "data": "owns_flowers",
             "amount": null,
             "must_own": null,
@@ -311,7 +313,7 @@
         {
             "name": "Swamp Blessing",
             "icon": "assets/images/upgradeIcons/swamp_icon.png",
-            "cost": 7500,
+            "cost": 15000,
             "data": "environment_multiplier",
             "amount": null,
             "must_own": "Swamp Access",

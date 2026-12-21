@@ -985,5 +985,5 @@ while running:
     environment_manager.change_environment(screen.get_width(), screen.get_height(), upgrade_manager, upgrade_buttons, load_scaled, data)
     environment_manager.draw_white_screen(screen)
 
-    stats_overlay.draw(screen)
+    #stats_overlay.draw(screen)
     pygame.display.flip()

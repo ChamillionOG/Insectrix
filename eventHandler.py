@@ -16,7 +16,7 @@ class EventHandler:
         self.events = {
             "pollen_storm": GameEvent(
                 "pollen_storm",
-                interval=75,
+                interval=15,
                 duration=15,
                 purchase="Pollen Storm",
                 uses_effect=True
@@ -24,7 +24,7 @@ class EventHandler:
 
             "flower": GameEvent(
                 "flower",
-                interval=12,
+                interval=600,
                 duration=10,
                 purchase="Frolicking Flowers",
                 uses_effect=False
