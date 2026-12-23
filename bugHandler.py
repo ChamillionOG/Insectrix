@@ -1,8 +1,9 @@
+import pygame
 import random
 import math
 
 class Bug:
-    def __init__(self, position, load_scaled, bug_data):
+    def __init__(self, position, load_scaled, bug_data, screen_height, sx):
         self.x, self.y = position
         self.bug_data = bug_data
 
@@ -12,6 +13,7 @@ class Bug:
         self.key = self.bug_data["key"]
         self.name = self.bug_data["name"]
         self.image = load_scaled(self.bug_data["image"], 128, 128)
+        self.original_image = self.image.copy()
         self.movement = self.bug_data["movement"]
 
         self.amplitude = self.bug_data["amplitude"]
@@ -32,6 +34,14 @@ class Bug:
         self.targetY = None
         self.velX = random.uniform(-2.5, 2.5)
         self.velY = 0
+
+        self.ground_pos = screen_height - sx(25) - self.rect.height
+
+        self.jump_timer = 0
+        self.jump_velocity = 0
+        self.jump_interval = random.uniform(80, 180)
+        self.jump_start = self.pos_x
+        self.on_ground = True
 
     def draw(self, scale, screen, screen_width, sx, container_rect=None):
         if not self.in_container:
@@ -58,6 +68,42 @@ class Bug:
                 drift = math.sin(self.frequency * self.var) * self.amplitude
                 target_y = self.base_y + drift
                 self.pos_y += (target_y - self.pos_y) * 0.05
+            elif self.movement == "ground":
+                self.pos_x += self.direction * (self.speed * scale)
+                self.pos_y = self.ground_pos
+
+                if self.direction > 0:
+                    self.image = pygame.transform.flip(self.original_image, True, False)
+                else:
+                    self.image = self.original_image
+
+            elif self.movement == "jump":
+                if self.direction > 0:
+                    self.image = pygame.transform.flip(self.original_image, True, False)
+                else:
+                    self.image = self.original_image
+
+                self.pos_x += self.direction * (self.speed * scale)
+
+                if self.on_ground:
+                    self.pos_y = self.ground_pos
+
+                    self.jump_timer += 1
+
+                    if self.jump_timer >= self.jump_interval:
+                        self.on_ground = False
+                        self.jump_timer = 0
+
+                        self.jump_velocity = -self.amplitude
+
+                else:
+                    self.pos_x += self.direction * (self.speed * scale)
+                    self.pos_y += self.jump_velocity * scale
+                    self.jump_velocity += 0.4
+
+                    if self.pos_y >= self.ground_pos:
+                        self.pos_y = self.ground_pos
+                        self.on_ground = True
 
             self.rect.x = int(self.pos_x)
             self.rect.y = int(self.pos_y)
@@ -131,14 +177,14 @@ class BugManager:
 
         return random.choices(bug_keys, weights=weights, k=1)[0]
 
-    def spawn_bug(self, screen_width, screen_height, screen_bugs, load_scaled):
+    def spawn_bug(self, screen_width, screen_height, screen_bugs, load_scaled, sx):
         bug_key = self.pick_bug()
         bug_data = self.bugs_list[bug_key]
 
         x = random.randint(128, screen_width - 128)
         y = random.randint(128, screen_height - 128)
 
-        bug = Bug((x, y), load_scaled, bug_data)
+        bug = Bug((x, y), load_scaled, bug_data, screen_height, sx)
 
         screen_bugs.append(bug)
 
@@ -180,6 +226,6 @@ class BugManager:
                     popups.append(PopupText(pos, "Full Container!", font("Regular", 30), (255, 0, 0), 40))
         return False
 
-    def draw(self, screen_width, screen_bugs, screen, scale, sx):
+    def draw(self, screen_width, screen_height, screen_bugs, screen, scale, sx):
         for bug in screen_bugs:
             bug.draw(scale, screen, screen_width, sx)

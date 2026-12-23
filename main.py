@@ -582,7 +582,7 @@ petal_image = load_scaled("assets/images/flower_icon.png", 72, 72)
 
 running = True
 
-container_manager.load_container(container_bugs, load_scaled, bugs_list, scale, scale_position, Bug, data)
+container_manager.load_container(container_bugs, load_scaled, bugs_list, scale, scale_position, Bug, data, screen_height, sx)
 bugnet_manager.load_bugnet(load_scaled)
 environment_manager.load_environment(load_scaled, data)
 
@@ -700,7 +700,7 @@ while running:
         spawn_timer += dt * 1000
 
     if spawn_timer >= spawn_delay and len(screen_bugs) < data["max_bugs"]:
-        bug_manager.spawn_bug(screen_width, screen_height, screen_bugs, load_scaled)
+        bug_manager.spawn_bug(screen_width, screen_height, screen_bugs, load_scaled, sx)
         spawn_timer = 0
 
     bug_per_second_timer += dt * 1000
@@ -780,7 +780,7 @@ while running:
     environment_manager.draw(screen)
     screen.blit(container_manager.image, container_manager.rect)
 
-    bug_manager.draw(screen_width, screen_bugs, screen, scale, sx)
+    bug_manager.draw(screen_width, screen_height, screen_bugs, screen, scale, sx)
     
     screen.blit(options_button, options_button_rect)
 
@@ -860,11 +860,14 @@ while running:
     spinner_manager.update(dt)
 
     upgrade_manager.draw(upgrade_buttons, screen, data, current_store)
-    phone_manager.draw(screen, dt, sy, data, container_manager, container_bugs, load_scaled, bugs_list, popups, scale, font, Bug, PopupText, stats_overlay)
+    phone_manager.draw(screen, dt, sy, data, container_manager, container_bugs, load_scaled, bugs_list, popups, scale, font, Bug, PopupText, stats_overlay, screen_height, sx)
     effect_manager.draw(screen)
-    spinner_manager.draw(screen)
+
+    if data["purchases"].get("Wind Spinners"):
+        spinner_manager.draw(screen)
+    
     bugnet_manager.draw(screen, data, cursor_icon, cursor_icon_rect, scale, load_scaled)
-    container_manager.draw(container_bugs, screen, scale, screen_width, sx)
+    container_manager.draw(container_bugs, screen, scale, screen_width, screen_height, sx)
 
     hovered_button = None
 

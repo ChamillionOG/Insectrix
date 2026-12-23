@@ -7,7 +7,7 @@
         "amplitude": 50,
         "frequency": 0.05,
         "speed": 4,
-        "weight": 90,
+        "weight": 50,
         "value": 1
     },
 
@@ -21,5 +21,41 @@
         "speed": 2.5,
         "weight": 10,
         "value": 2
+    },
+
+    "ladybug": {
+        "key": "ladybug",
+        "name": "Ladybug",
+        "image": "assets/images/bugs/ladybug.png",
+        "movement": "ground",
+        "amplitude": 0,
+        "frequency": 0,
+        "speed": 1,
+        "weight": 40,
+        "value": 3
+    },
+
+    "caterpillar": {
+        "key": "caterpillar",
+        "name": "Caterpillar",
+        "image": "assets/images/bugs/caterpillar.png",
+        "movement": "ground",
+        "amplitude": 0,
+        "frequency": 0,
+        "speed": 0.25,
+        "weight": 30,
+        "value": 1
+    },
+
+    "grasshopper": {
+        "key": "grasshopper",
+        "name": "Grasshopper",
+        "image": "assets/images/bugs/grasshopper.png",
+        "movement": "jump",
+        "amplitude": 15,
+        "frequency": 0,
+        "speed": 1,
+        "weight": 15,
+        "value": 5
     }
 }

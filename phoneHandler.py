@@ -68,7 +68,7 @@ class PhoneManager:
                 self.image = self.phone_off
                 self.target_y = self.off_position[1]
 
-    def draw(self, screen, dt, sy, data, container_manager, container_bugs, load_scaled, bugs_list, popups, scale, font, Bug, PopupText, stats_overlay):
+    def draw(self, screen, dt, sy, data, container_manager, container_bugs, load_scaled, bugs_list, popups, scale, font, Bug, PopupText, stats_overlay, screen_height, sx):
         speed = sy(20)
 
         if self.rect.bottom < self.target_y:
@@ -103,7 +103,7 @@ class PhoneManager:
                 self.phone_status = "on"
                 self.selling = False
                 self.image = self.phone_on
-                container_manager.load_bugs(container_bugs, load_scaled, bugs_list, scale, Bug, data)
+                container_manager.load_bugs(container_bugs, load_scaled, bugs_list, scale, Bug, data, screen_height, sx)
                 popups.append(PopupText((screen.get_width() / 2, sy(200)), f"+{total:,} Insectra", font("Regular", 40), (0, 255, 0), 180))
 
         screen.blit(self.image, self.rect)
