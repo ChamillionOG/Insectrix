@@ -20,8 +20,9 @@ from popupHandler import PopupText
 from effectHandler import EffectManager
 from descriptionBox import DescriptionBox
 from eventHandler import EventHandler
-from windspinner import WindSpinner
+from transition import Transition
 
+from windspinner import WindSpinner
 from pollenStorm import PollenParticle
 from frolickingFlowers import Petal
 
@@ -339,6 +340,8 @@ scale = min(scale_x, scale_y)
 
 def sx(x): return int(x * scale)
 def sy(y): return int(y * scale)
+def Scale(value):
+    return int(value * scale)
 
 def scale_position(x, y):
     return sx(x), sy(y)
@@ -373,6 +376,8 @@ phone_manager = PhoneManager("off", load_scaled, scale_position)
 effect_manager = EffectManager(load_json("dictionaries/effectDictionaries.json"), load_scaled, font, sx, sy, screen_width)
 event_manager = EventHandler()
 spinner_manager = WindSpinner(screen_width, screen_height, load_scaled, sx)
+
+transition = Transition(screen_width, screen_height, Scale)
 
 #[---------------]#
 #[----OPTIONS----]#
