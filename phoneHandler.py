@@ -32,8 +32,8 @@ class PhoneManager:
         self.target_y = self.rect.bottom
 
         self.apps = [
-            App("sell_app", scale_position(80, 125), load_scaled),
-            App("camera_app", scale_position(150, 125), load_scaled)
+            App("sell_app", scale_position(80, 125), load_scaled)
+            #App("camera_app", scale_position(150, 125), load_scaled)
         ]
 
         self.selling = False

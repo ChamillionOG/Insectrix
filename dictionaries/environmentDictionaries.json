@@ -15,7 +15,9 @@
         "multiplier": 1.25,
 
         "bugs": [
-            "bee"
+            "dragonfly",
+            "damselfly",
+            "water_strider"
         ]
     },
 

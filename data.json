@@ -1,11 +1,11 @@
 {
-    "bugs": 0,
-    "max_bugs": 50,
-    "spawn_rate": 1,
+    "bugs": 6,
+    "max_bugs": 10,
+    "spawn_rate": 5,
     "bonus_capacity": 0,
-    "currency": 152,
-    "bugnet": "wooden",
-    "environment": "forest",
+    "currency": 82,
+    "bugnet": "worn",
+    "environment": "pond",
     "environment_multiplier": 1,
     "effect_multiplier": 1,
     "sprays_bought": 0,
@@ -26,7 +26,11 @@
         "type": "small_jar",
         "capacity": 10,
         "offset": 15,
-        "bugs": {}
+        "bugs": {
+            "damselfly": 3,
+            "water_strider": 1,
+            "dragonfly": 2
+        }
     },
     "settings": {
         "sound_effects": true,
@@ -36,8 +40,5 @@
         "auto_sell": false,
         "bug_catchers": true
     },
-    "purchases": {
-        "Wooden Bugnet": true,
-        "Wind Spinners": true
-    }
+    "purchases": {}
 }

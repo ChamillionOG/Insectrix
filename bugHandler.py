@@ -64,10 +64,16 @@ class Bug:
                 if random.random() < 0.01:
                     self.direction *= -1
 
+                if self.direction < 0:
+                    self.image = pygame.transform.flip(self.original_image, True, False)
+                else:
+                    self.image = self.original_image
+
                 self.var += 1
                 drift = math.sin(self.frequency * self.var) * self.amplitude
                 target_y = self.base_y + drift
                 self.pos_y += (target_y - self.pos_y) * 0.05
+
             elif self.movement == "ground":
                 self.pos_x += self.direction * (self.speed * scale)
                 self.pos_y = self.ground_pos

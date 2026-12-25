@@ -684,7 +684,7 @@ while running:
                 save_game(data)
                 popups.append(PopupText((screen_width / 2, screen_height /2), "DATA WIPED", font("Regular", 50), (255, 0, 0), 40))
 
-                container_manager.load_container(container_bugs, load_scaled, bugs_list, scale, scale_position, Bug, data)
+                container_manager.load_container(container_bugs, load_scaled, bugs_list, scale, scale_position, Bug, data, screen_height, sx)
                 bugnet_manager.load_bugnet(load_scaled)
                 screen_bugs.clear()
 

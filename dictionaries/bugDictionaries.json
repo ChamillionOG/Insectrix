@@ -11,10 +11,10 @@
         "value": 1
     },
 
-    "bee": {
-        "key": "bee",
-        "name": "Bee",
-        "image": "assets/images/bugs/bee.png",
+    "wasp": {
+        "key": "wasp",
+        "name": "Wasp",
+        "image": "assets/images/bugs/wasp.png",
         "movement": "jittery",
         "amplitude": 25,
         "frequency": 0.025,
@@ -57,5 +57,42 @@
         "speed": 1,
         "weight": 15,
         "value": 5
+    },
+
+    "dragonfly": {
+        "key": "dragonfly",
+        "name": "Dragonfly",
+        "image": "assets/images/bugs/dragonfly.png",
+        "movement": "soft",
+        "amplitude": 20,
+        "frequency": 0.35,
+        "speed": 3,
+        "weight": 65,
+        "value": 8
+    },
+
+
+    "damselfly": {
+        "key": "damselfly",
+        "name": "Damselfly",
+        "image": "assets/images/bugs/damselfly.png",
+        "movement": "jittery",
+        "amplitude": 25,
+        "frequency": 0.025,
+        "speed": 3,
+        "weight": 45,
+        "value": 12
+    },
+
+    "water_strider": {
+        "key": "water_strider",
+        "name": "Water Strider",
+        "image": "assets/images/bugs/water_strider.png",
+        "movement": "ground",
+        "amplitude": 0,
+        "frequency": 0,
+        "speed": 1,
+        "weight": 40,
+        "value": 3
     }
 }
