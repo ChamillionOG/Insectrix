@@ -44,7 +44,13 @@ class Bug:
         self.on_ground = True
 
     def draw(self, scale, screen, screen_width, sx, container_rect=None):
+        if self.direction < 0:
+            self.image = pygame.transform.flip(self.original_image, True, False)
+        else:
+            self.image = self.original_image
+
         if not self.in_container:
+
             if self.movement == "soft":
                 self.pos_x += self.direction * (self.speed * scale)
 
@@ -64,11 +70,6 @@ class Bug:
                 if random.random() < 0.01:
                     self.direction *= -1
 
-                if self.direction < 0:
-                    self.image = pygame.transform.flip(self.original_image, True, False)
-                else:
-                    self.image = self.original_image
-
                 self.var += 1
                 drift = math.sin(self.frequency * self.var) * self.amplitude
                 target_y = self.base_y + drift
@@ -78,17 +79,7 @@ class Bug:
                 self.pos_x += self.direction * (self.speed * scale)
                 self.pos_y = self.ground_pos
 
-                if self.direction > 0:
-                    self.image = pygame.transform.flip(self.original_image, True, False)
-                else:
-                    self.image = self.original_image
-
             elif self.movement == "jump":
-                if self.direction > 0:
-                    self.image = pygame.transform.flip(self.original_image, True, False)
-                else:
-                    self.image = self.original_image
-
                 self.pos_x += self.direction * (self.speed * scale)
 
                 if self.on_ground:
@@ -194,6 +185,13 @@ class BugManager:
 
         screen_bugs.append(bug)
 
+    def hovering_bug(self, pos, screen_bugs):
+        for bug in screen_bugs:
+            if bug.rect.collidepoint(pos):
+                return True
+
+        return False
+                
     def collect_bug(self, pos, time, data, container_rect, bugnet_manager, screen_bugs, popups, scale, font, PopupText, ignore_cooldown=False):
         if not ignore_cooldown and not bugnet_manager.can_swing(time):
             return False

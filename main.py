@@ -629,7 +629,8 @@ while running:
                 bug_manager.collect_bug(event.pos, pygame.time.get_ticks(), data, container_manager.rect, bugnet_manager, screen_bugs, popups, scale, font, PopupText)
 
             bug_manager.collect_bug(event.pos, pygame.time.get_ticks(), data, container_manager.rect, bugnet_manager, screen_bugs, popups, scale, font, PopupText)
-            upgrade_manager.clicked(upgrade_buttons, mouse_pos, data, scale, popups, font, screen, environment_manager, load_scaled, PopupText, environments_list)
+            if not phone_manager.is_hovering(mouse_pos) and not bug_manager.hovering_bug(mouse_pos, screen_bugs):
+                upgrade_manager.clicked(upgrade_buttons, mouse_pos, data, scale, popups, font, screen, environment_manager, load_scaled, PopupText, environments_list)
             phone_manager.clicked(mouse_pos, sellplans_list, data)
 
             if options_button_rect.collidepoint(mouse_pos) and not options_open:
@@ -765,7 +766,7 @@ while running:
 
     if current_container != new_container:
         container_manager.container_name = new_container
-        container_manager.load_container(container_bugs, load_scaled, bugs_list, scale, scale_position, Bug, data)
+        container_manager.load_container(container_bugs, load_scaled, bugs_list, scale, scale_position, Bug, data, screen_height, sx)
         current_container = new_container
     elif current_bugnet != new_bugnet:
         bugnet_manager.current_bugnet = new_bugnet

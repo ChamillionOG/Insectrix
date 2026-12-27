@@ -1,15 +1,15 @@
 {
-    "bugs": 6,
+    "bugs": 4,
     "max_bugs": 10,
-    "spawn_rate": 5,
+    "spawn_rate": 4.86,
     "bonus_capacity": 0,
-    "currency": 82,
+    "currency": 179,
     "bugnet": "worn",
-    "environment": "pond",
+    "environment": "swamp",
     "environment_multiplier": 1,
     "effect_multiplier": 1,
     "sprays_bought": 0,
-    "pollen_bought": 0,
+    "pollen_bought": 14,
     "resonance_bought": 0,
     "collectors_bought": 0,
     "clocks_bought": 0,
@@ -23,13 +23,11 @@
     "insectra_per_second": 0,
     "insectra_per_bug": 0,
     "container": {
-        "type": "small_jar",
-        "capacity": 10,
+        "type": "medium_jar",
+        "capacity": 15,
         "offset": 15,
         "bugs": {
-            "damselfly": 3,
-            "water_strider": 1,
-            "dragonfly": 2
+            "frog": 4
         }
     },
     "settings": {
@@ -40,5 +38,7 @@
         "auto_sell": false,
         "bug_catchers": true
     },
-    "purchases": {}
+    "purchases": {
+        "Medium Jar": true
+    }
 }

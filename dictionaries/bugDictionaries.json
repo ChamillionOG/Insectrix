@@ -94,5 +94,29 @@
         "speed": 1,
         "weight": 40,
         "value": 3
+    },
+
+    "bee": {
+        "key": "bee",
+        "name": "Bee",
+        "image": "assets/images/bugs/bee.png",
+        "movement": "soft",
+        "amplitude": 17.5,
+        "frequency": 0.1,
+        "speed": 1.5,
+        "weight": 50,
+        "value": 4
+    },
+
+    "frog": {
+        "key": "frog",
+        "name": "Frog",
+        "image": "assets/images/bugs/frog.png",
+        "movement": "jump",
+        "amplitude": 20,
+        "frequency": 0,
+        "speed": 1.5,
+        "weight": 80,
+        "value": 10
     }
 }
