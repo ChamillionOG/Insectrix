@@ -1,9 +1,9 @@
 {
-    "bugs": 4,
+    "bugs": 7,
     "max_bugs": 10,
     "spawn_rate": 4.86,
     "bonus_capacity": 0,
-    "currency": 179,
+    "currency": 379,
     "bugnet": "worn",
     "environment": "swamp",
     "environment_multiplier": 1,
@@ -27,7 +27,9 @@
         "capacity": 15,
         "offset": 15,
         "bugs": {
-            "frog": 4
+            "frog": 3,
+            "turtle": 3,
+            "mosquito": 1
         }
     },
     "settings": {

@@ -118,5 +118,29 @@
         "speed": 1.5,
         "weight": 80,
         "value": 10
+    },
+
+    "mosquito": {
+        "key": "mosquito",
+        "name": "Mosquito",
+        "image": "assets/images/bugs/mosquito.png",
+        "movement": "jittery",
+        "amplitude": 25,
+        "frequency": 0.025,
+        "speed": 1.5,
+        "weight": 70,
+        "value": 15
+    },
+
+    "turtle": {
+        "key": "turtle",
+        "name": "Turtle",
+        "image": "assets/images/bugs/turtle.png",
+        "movement": "ground",
+        "amplitude": 0,
+        "frequency": 0,
+        "speed": 0.75,
+        "weight": 65,
+        "value": 20
     }
 }
